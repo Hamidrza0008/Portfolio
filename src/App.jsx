@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import './App.css'
 import Navbar from './Components/Navbar'
 import Hero from './Components/Hero'
@@ -10,38 +9,31 @@ import Projects from './Components/Projects'
 import Contact from './Components/Contact'
 import CursorFire from './Components/cursorFire'
 import Footer from './Components/Footer'
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
+    <div className='bg-black min-h-screen w-full'>
+      <CursorFire />
+      <Navbar />
 
-      <div className='bg-black h-screen w-full '>
-
-        <CursorFire />
-
-        <Navbar />
-
+      <main>
         <Hero />
-        <hr className='text-white' />
+        <hr className='border-white/10' />
         <Skills />
-        <hr className='text-white' />
+        <hr className='border-white/10' />
         <Experience />
-        <hr className='text-white' />
+        <hr className='border-white/10' />
         <Education />
-        <hr className='text-white' />
+        <hr className='border-white/10' />
         <Projects />
-        <hr className='text-white' />
+        <hr className='border-white/10' />
         <AboutMe />
-        <hr className='text-white' />
+        <hr className='border-white/10' />
         <Contact />
-        <hr className='text-white' />
+      </main>
 
-        <Footer/>
-
-      </div>
-
-    </>
+      <Footer />
+    </div>
   )
 }
 
