@@ -148,8 +148,9 @@ export default function Skills() {
     <div
       id="skills"
       ref={containerRef}
-      className="bg-black w-full scroll-mt-20 px-4 sm:px-6 md:px-20 py-16 overflow-hidden"
+      className="bg-black w-full scroll-mt-20 py-16 overflow-hidden"
     >
+      <div className="max-w-screen-xl mx-auto px-6 md:px-14">
       <div className="text-center mb-10">
         <h1 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
           Skills & Tech Stack
@@ -160,7 +161,7 @@ export default function Skills() {
         </p>
       </div>
 
-      <div className="max-w-5xl mx-auto space-y-7">
+      <div className="w-full space-y-7">
         {techStack.map((group, gIdx) => (
           <div key={gIdx} className="space-y-3">
             <h2 className="text-sm md:text-base font-semibold text-gray-300 border-l-4 border-orange-500 pl-3 tracking-wide uppercase">
@@ -192,6 +193,7 @@ export default function Skills() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

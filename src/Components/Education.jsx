@@ -95,7 +95,7 @@ export default function Education() {
     <div
       id="education"
       ref={containerRef}
-      className="bg-black text-white w-full scroll-mt-20 px-4 sm:px-6 md:px-20 py-16 overflow-hidden"
+      className="bg-black text-white w-full scroll-mt-20 px-6 md:px-14 py-16 overflow-hidden"
     >
       <div className="text-center mb-12">
         <h1 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">

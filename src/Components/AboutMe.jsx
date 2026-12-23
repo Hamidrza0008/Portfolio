@@ -55,9 +55,10 @@ export default function AboutMe() {
 
   return (
     <div 
-      className="bg-black text-white min-h-screen w-full scroll-mt-20 px-4 sm:px-8 md:px-16 lg:px-24 py-16 flex flex-col justify-center overflow-hidden" 
+      className="bg-black text-white min-h-screen w-full scroll-mt-20 py-16 flex flex-col justify-center overflow-hidden" 
       id="about"
     >
+      <div className="max-w-screen-xl mx-auto px-6 md:px-14 w-full">
       <div className="text-center mb-12 md:mb-16">
         <h1 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
           About Me
@@ -65,7 +66,7 @@ export default function AboutMe() {
         <div className="h-1 w-16 bg-orange-500 mx-auto mt-2 rounded-full"></div>
       </div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20 max-w-6xl mx-auto w-full">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full">
         
         <div ref={leftRef} className="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[450px]">
           <div ref={floatRef} className="relative w-full h-full flex justify-center items-center">
@@ -110,6 +111,7 @@ export default function AboutMe() {
           </div>
         </div>
 
+      </div>
       </div>
     </div>
   );

@@ -39,8 +39,9 @@ export default function Contact() {
     <div
       id="contact"
       ref={containerRef}
-      className="bg-black text-white w-full scroll-mt-20 px-4 sm:px-6 md:px-20 py-16 overflow-hidden"
+      className="bg-black text-white w-full scroll-mt-20 py-16 overflow-hidden"
     >
+      <div className="max-w-screen-xl mx-auto px-6 md:px-14">
       <div className="text-center mb-12">
         <h1 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
           Get In Touch
@@ -50,7 +51,7 @@ export default function Contact() {
         </p>
       </div>
 
-      <div className="max-w-5xl mx-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-10">
+      <div className="w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-10">
         <div ref={leftRef} className="text-center md:text-left space-y-4">
           <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-4 py-1.5 rounded-full">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
@@ -92,6 +93,7 @@ export default function Contact() {
             </a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

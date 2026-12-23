@@ -54,12 +54,13 @@ export default function Hero() {
   }, []);
 
   return (
-    <div id="home" className="w-full min-h-screen bg-black flex flex-col lg:flex-row items-center justify-center lg:justify-between px-4 sm:px-8 md:px-16 lg:pl-32 lg:pr-16 py-4 sm:py-8 lg:py-0 overflow-hidden gap-6 lg:gap-0">
+    <div id="home" className="w-full min-h-screen bg-black flex items-center overflow-hidden">
+      <div className="w-full max-w-screen-xl mx-auto px-6 md:px-14 pt-24 pb-12 sm:pt-28 lg:py-0 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-10">
       
-      <div ref={leftRef} className="text-white max-w-2xl space-y-3 lg:space-y-6 flex flex-col items-center lg:items-start justify-center text-center lg:text-left order-2 lg:order-1 z-30 w-full mt-[-20px] lg:mt-0">
+      <div ref={leftRef} className="text-white max-w-xl xl:max-w-2xl space-y-3 lg:space-y-6 flex flex-col items-center lg:items-start justify-center text-center lg:text-left order-2 lg:order-1 z-30 w-full mt-[-20px] lg:mt-0">
         <h4 className="text-sm sm:text-lg tracking-wider text-gray-400 uppercase font-medium">Hi, I am</h4>
         <h3 className="text-3xl sm:text-5xl font-extrabold tracking-tight">Hamid Rza</h3>
-        <h1 className="text-2xl sm:text-5xl lg:text-6xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[36px] sm:min-h-[60px] whitespace-nowrap">
+        <h1 className="text-2xl sm:text-5xl xl:text-6xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[36px] sm:min-h-[60px] whitespace-nowrap">
           <TypeWriter text="Full-Stack Developer" speed={100} />
         </h1>
 
@@ -91,28 +92,29 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="flex items-center w-full max-w-[420px] p-3 sm:p-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-orange-500/50 hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] text-left mt-2">
-          <div className="w-1/2 px-3 sm:px-4">
-            <h1 className="text-xl sm:text-2xl font-black text-orange-500">Fresher</h1>
-            <h1 className="text-neutral-400 text-[10px] sm:text-sm font-medium uppercase tracking-wider mt-0.5">Experience</h1>
+        <div className="flex items-center w-full max-w-[440px] p-3 sm:p-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-orange-500/50 hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] text-left mt-2">
+          <div className="flex-1 px-3 sm:px-4">
+            <h1 className="text-lg sm:text-2xl font-black text-orange-500 sm:whitespace-nowrap">6+ Months</h1>
+            <h1 className="text-neutral-400 text-[10px] sm:text-xs font-medium uppercase tracking-wider mt-0.5 sm:whitespace-nowrap">Internship Experience</h1>
           </div>
-          <div className="w-1/2 px-3 sm:px-4 border-l border-white/10">
-            <h1 className="text-xl sm:text-2xl font-black text-orange-500">10+</h1>
-            <h1 className="text-neutral-400 text-[10px] sm:text-sm font-medium uppercase tracking-wider mt-0.5">Projects</h1>
+          <div className="shrink-0 px-4 sm:px-6 border-l border-white/10">
+            <h1 className="text-lg sm:text-2xl font-black text-orange-500 whitespace-nowrap">10+</h1>
+            <h1 className="text-neutral-400 text-[10px] sm:text-xs font-medium uppercase tracking-wider mt-0.5 whitespace-nowrap">Projects</h1>
           </div>
         </div>
       </div>
 
-      <div ref={rightRef} className="relative w-full max-w-[260px] sm:max-w-[340px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[500px] order-1 lg:order-2 z-20 pt-4 sm:pt-8 lg:pt-0">
+      <div ref={rightRef} className="relative w-full max-w-[260px] sm:max-w-[340px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[320px] xl:w-[360px] shrink-0 order-1 lg:order-2 z-20 pt-4 sm:pt-8 lg:pt-0">
         <div ref={floatRef} className="relative w-full h-full flex justify-center items-center">
-          <img className="absolute -z-10 w-[120%] lg:w-[130%] max-w-none opacity-30 lg:opacity-40 animate-pulse" src={bgImg} alt="bg" />
-          <img className="w-full max-w-[280px] lg:max-w-[360px] opacity-10 lg:opacity-20" src={circleImg} alt="circle-bg" />
-          <div className="absolute w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] lg:w-[240px] lg:h-[240px] rounded-full overflow-hidden border-2 border-orange-500/40 shadow-[0_0_25px_rgba(249,115,22,0.2)]">
+          <img className="absolute -z-10 w-[125%] lg:w-[130%] max-w-none opacity-30 lg:opacity-40 animate-pulse" src={bgImg} alt="bg" />
+          <img className="w-full max-w-[280px] lg:max-w-[320px] xl:max-w-[360px] opacity-10 lg:opacity-20" src={circleImg} alt="circle-bg" />
+          <div className="absolute w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] lg:w-[220px] lg:h-[220px] xl:w-[240px] xl:h-[240px] rounded-full overflow-hidden border-2 border-orange-500/40 shadow-[0_0_25px_rgba(249,115,22,0.2)]">
             <img className="w-full h-full object-cover" src={profileImg} alt="profile" />
           </div>
         </div>
       </div>
 
+      </div>
     </div>
   );
 }

@@ -4,8 +4,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-black text-white border-t border-white/10 px-4 sm:px-6 md:px-20 py-12 overflow-hidden">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+    <footer className="w-full bg-black text-white border-t border-white/10 py-12 overflow-hidden">
+      <div className="max-w-screen-xl mx-auto px-6 md:px-14 flex flex-col md:flex-row items-center justify-between gap-8">
         
         <div className="text-center md:text-left space-y-2">
           <h2 className="text-2xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
