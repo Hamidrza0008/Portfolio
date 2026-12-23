@@ -4,7 +4,7 @@ import gsap from "gsap";
 import lotuscakesin from "../assets/projectImg/Lotus Cakes.png";
 import ecommerce from "../assets/projectImg/E-Commerce.png";
 import formbuilder from "../assets/projectImg/formbuilder.png";
-import taskro from "../assets/projectImg/Taskro.png"
+import collegeos from "../assets/projectImg/collegeos.png"
 import devreview from "../assets/projectImg/devreview.png"
 
 const projectsData = [
@@ -26,12 +26,12 @@ const projectsData = [
     codeLink: "https://github.com/Hamidrza0008",
   },
   {
-    img: taskro,
-    title: "Taskro - To do",
-    desc: "Built a full-stack task management web app using Next.js, Tailwind CSS, MySQL, and APIs. It includes secure JWT-based authentication, user-specific task handling, and multiple pages. Users can perform CRUD operations, manage tasks date-wise, apply filters (all, done, undone), and track daily productivity scores.",
-    tags: ["Next.js", "Tailwind CSS", "MySQL", "REST API"],
-    liveLink: "https://taskro.vercel.app/",
-    codeLink: "https://github.com/Hamidrza0008",
+    img: collegeos,
+    title: "College OS",
+    desc: "College OS is an AI-powered digital campus platform bringing academics, communication, student profiles, projects, and campus resources into one unified system. Built for students, faculty, and college management with a responsive dashboard, academics center, assignments hub, notices & announcements, dual light/dark themes, and a planned Campus AI assistant.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Lucide React", "Role-Based UI", "Campus AI"],
+    liveLink: "https://collage-os-nu.vercel.app",
+    codeLink: "https://github.com/Hamidrza0008/Collage-OS",
   },
   {
     img: ecommerce,
