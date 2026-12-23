@@ -38,7 +38,8 @@ export default function Footer() {
             <a 
               href="https://github.com/Hamidrza0008" 
               target="_blank" 
-              rel="noopener noreferrer" 
+              rel="noopener noreferrer"
+              aria-label="GitHub"
               className="text-neutral-400 text-xl hover:text-white transition-all duration-300 hover:scale-110"
             >
               <i className="fa-brands fa-github"></i>
@@ -46,7 +47,8 @@ export default function Footer() {
             <a 
               href="https://www.linkedin.com/in/hamid-rza-76303b2a7/" 
               target="_blank" 
-              rel="noopener noreferrer" 
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
               className="text-neutral-400 text-xl hover:text-blue-500 transition-all duration-300 hover:scale-110"
             >
               <i className="fa-brands fa-linkedin"></i>
@@ -54,11 +56,21 @@ export default function Footer() {
             <a 
               href="https://www.instagram.com/hamid___0008" 
               target="_blank" 
-              rel="noopener noreferrer" 
+              rel="noopener noreferrer"
+              aria-label="Instagram"
               className="text-neutral-400 text-xl hover:text-pink-500 transition-all duration-300 hover:scale-110"
             >
               <i className="fa-brands fa-instagram"></i>
             </a>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label="Back to top"
+              title="Back to top"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-orange-500/20 border border-white/10 hover:border-orange-500/40 text-neutral-300 hover:text-orange-400 transition cursor-pointer"
+            >
+              <i className="fa-solid fa-arrow-up text-xs"></i>
+            </button>
           </div>
           <p className="text-neutral-500 text-xs tracking-wider">
             &copy; {currentYear} Hamid Rza. All rights reserved.

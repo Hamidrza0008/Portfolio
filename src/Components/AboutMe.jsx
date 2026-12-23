@@ -54,15 +54,15 @@ export default function AboutMe() {
   }, []);
 
   return (
-    <div 
-      className="bg-black text-white min-h-screen w-full scroll-mt-20 py-16 flex flex-col justify-center overflow-hidden" 
+    <section
+      className="bg-black text-white min-h-screen w-full scroll-mt-20 py-16 flex flex-col justify-center overflow-hidden"
       id="about"
     >
       <div className="max-w-screen-xl mx-auto px-6 md:px-14 w-full">
       <div className="text-center mb-12 md:mb-16">
-        <h1 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+        <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
           About Me
-        </h1>
+        </h2>
         <div className="h-1 w-16 bg-orange-500 mx-auto mt-2 rounded-full"></div>
       </div>
 
@@ -70,10 +70,10 @@ export default function AboutMe() {
         
         <div ref={leftRef} className="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[450px]">
           <div ref={floatRef} className="relative w-full h-full flex justify-center items-center">
-            <img className="absolute -z-10 w-[120%] max-w-none opacity-40 animate-pulse" src={bg} alt="bg" />
-            <img className="w-full max-w-[380px] opacity-20" src={circle} alt="circle-bg" />
+            <img className="absolute -z-10 w-[120%] max-w-none opacity-40 animate-pulse" src={bg} alt="" aria-hidden="true" />
+            <img className="w-full max-w-[380px] opacity-20" src={circle} alt="" aria-hidden="true" />
             <div className="absolute w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] rounded-full overflow-hidden border-2 border-orange-500/50 shadow-[0_0_30px_rgba(249,115,22,0.3)]">
-              <img className="w-full h-full object-cover" src={profile} alt="profile" />
+              <img className="w-full h-full object-cover" src={profile} alt="Hamid Rza" loading="lazy" />
             </div>
           </div>
         </div>
@@ -103,19 +103,19 @@ export default function AboutMe() {
               Hire Me
             </button>
 
-            <button
-              className="w-full sm:w-40 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer"
-              onClick={() =>
-                window.open(`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`, "_blank")
-              }
+            <a
+              href={`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-40 h-12 flex items-center justify-center font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer"
             >
               Download CV
-            </button>
+            </a>
           </div>
         </div>
 
       </div>
       </div>
-    </div>
+    </section>
   );
 }
