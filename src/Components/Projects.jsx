@@ -3,7 +3,6 @@ import gsap from "gsap";
 
 import lotuscakesin from "../assets/projectImg/Lotus Cakes.png";
 import ecommerce from "../assets/projectImg/E-Commerce.png";
-import formbuilder from "../assets/projectImg/formbuilder.png";
 import collegeos from "../assets/projectImg/collegeos.png"
 import devreview from "../assets/projectImg/devreview.png"
 
