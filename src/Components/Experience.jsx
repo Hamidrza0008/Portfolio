@@ -27,10 +27,11 @@ export default function Experience() {
   const lineRef = useRef(null);
 
   useEffect(() => {
-    const cards = cardsRef.current;
+    const container = containerRef.current;
+    const timeline = timelineRef.current;
+    const cards = cardsRef.current.filter(Boolean);
 
     const updateLineHeight = () => {
-      const timeline = timelineRef.current;
       const lastCard = cards[cards.length - 1];
       if (!timeline || !lastCard) return;
       const timelineRect = timeline.getBoundingClientRect();
@@ -48,21 +49,21 @@ export default function Experience() {
       updateLineHeight();
       ScrollTrigger.refresh();
     });
-    if (timelineRef.current) resizeObserver.observe(timelineRef.current);
+    if (timeline) resizeObserver.observe(timeline);
 
-    gsap.fromTo(
+    const cardTween = gsap.fromTo(
       cards,
-      { opacity: 0, x: -40 },
+      { opacity: 0, x: -30 },
       {
         opacity: 1,
         x: 0,
-        duration: 0.7,
-        stagger: 0.2,
+        duration: 0.6,
+        stagger: 0.15,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-          toggleActions: "play none play none",
+          trigger: container,
+          start: "top 85%",
+          toggleActions: "play none none none",
         },
       }
     );
@@ -72,7 +73,7 @@ export default function Experience() {
       scaleY: 1,
       ease: "none",
       scrollTrigger: {
-        trigger: containerRef.current,
+        trigger: container,
         start: "top 75%",
         end: "bottom 65%",
         scrub: 0.5,
@@ -81,10 +82,8 @@ export default function Experience() {
 
     return () => {
       resizeObserver.disconnect();
-      lineTween.scrollTrigger && lineTween.scrollTrigger.kill();
-      ScrollTrigger.getAll().forEach((st) => {
-        if (st.trigger === containerRef.current) st.kill();
-      });
+      cardTween.scrollTrigger?.kill();
+      lineTween.scrollTrigger?.kill();
     };
   }, []);
 
@@ -95,9 +94,9 @@ export default function Experience() {
       className="bg-black text-white w-full scroll-mt-20 px-6 md:px-14 py-16 overflow-hidden"
     >
       <div className="text-center mb-12">
-        <h1 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+        <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
           Experience
-        </h1>
+        </h2>
         <p className="text-white text-center pt-3 max-w-2xl mx-auto text-sm sm:text-base opacity-90">
           Hands-on experience building and shipping production-ready full-stack applications.
         </p>

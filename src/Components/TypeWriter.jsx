@@ -1,33 +1,39 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 
-export default function TypeWriter({ text, speed = 100 }) {
-    const [displayText, setDisplayText] = useState("");
-    const index = useRef(0);
-    const timeoutRef = useRef(null);
+export default function TypeWriter({ text, speed = 90 }) {
+  const [charCount, setCharCount] = useState(text.length);
 
-    useEffect(() => {
-        setDisplayText(""); 
-        index.current = 0;
+  useEffect(() => {
+    let current = 0;
+    let timer = null;
 
-        const type = () => {
-            if (index.current < text.length) {
-                // Add current char
-                setDisplayText(text.slice(0, index.current + 1));
-                index.current++;
+    // Schedule reset asynchronously so React doesn't trigger a cascading render warning
+    timer = setTimeout(() => {
+      setCharCount(0);
 
-                timeoutRef.current = setTimeout(type, speed);
-            }
-        };
+      const typeNext = () => {
+        current += 1;
+        setCharCount(current);
+        if (current < text.length) {
+          timer = setTimeout(typeNext, speed);
+        }
+      };
 
-        type();
+      timer = setTimeout(typeNext, speed);
+    }, 0);
 
-        return () => clearTimeout(timeoutRef.current);
-    }, [text, speed]);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [text, speed]);
 
-    return (
-        <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold">
-            {displayText}
-            <span className="cursor text-white">|</span>
-        </span>
-    );
+  return (
+    <span
+      className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold"
+      aria-label={text}
+    >
+      <span aria-hidden="true">{text.slice(0, charCount)}</span>
+      <span className="cursor text-white" aria-hidden="true">|</span>
+    </span>
+  );
 }

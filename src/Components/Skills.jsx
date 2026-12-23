@@ -109,41 +109,38 @@ export default function Skills() {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    const cards = containerRef.current.querySelectorAll(".skill-card");
+    const container = containerRef.current;
+    if (!container) return;
 
+    const cards = container.querySelectorAll(".skill-card");
+    gsap.set(cards, { opacity: 0, scale: 0.9, y: 24 });
+
+    let revealed = false;
     const animateIn = () => {
-      gsap.fromTo(
-        cards,
-        { opacity: 0, scale: 0.85, y: 40 },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "back.out(1.5)",
-          stagger: 0.03,
-        }
-      );
-    };
-
-    const animateOut = () => {
-      gsap.set(cards, { opacity: 0, scale: 0.85, y: 40 });
+      if (revealed) return;
+      revealed = true;
+      gsap.to(cards, {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.5,
+        ease: "back.out(1.4)",
+        stagger: 0.025,
+        clearProps: "transform",
+      });
     };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           animateIn();
-        } else {
-          animateOut();
+          observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" }
     );
 
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
+    observer.observe(container);
 
     return () => observer.disconnect();
   }, []);
@@ -156,9 +153,9 @@ export default function Skills() {
     >
       <div className="max-w-screen-xl mx-auto px-6 md:px-14">
       <div className="text-center mb-10">
-        <h1 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+        <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
           Skills & Tech Stack
-        </h1>
+        </h2>
         <p className="text-white text-center pt-3 max-w-2xl mx-auto text-sm sm:text-base opacity-90">
           I have acquired essential skills that empower me to create and build
           professional, functional, and visually appealing web applications.
