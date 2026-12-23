@@ -9,7 +9,7 @@ const techStack = [
     items: [
       { label: "HTML5", icon: "fa-html5" },
       { label: "CSS3", icon: "fa-css3-alt" },
-      { label: "JavaScript", icon: "fa-js" },
+      { label: "JavaScript (ES6+)", icon: "fa-js" },
       { label: "React.js", icon: "fa-react" },
       { label: "Next.js", icon: "fa-globe", solid: true },
       { label: "Tailwind CSS", img: tailwind },
@@ -43,8 +43,10 @@ const techStack = [
     category: "Authentication & Security",
     items: [
       { label: "JWT Authentication", icon: "fa-shield-halved", solid: true },
+      { label: "Google OAuth 2.0", icon: "fa-google" },
       { label: "OTP Authentication", icon: "fa-key", solid: true },
-      { label: "Cookie-Based Auth", icon: "fa-cookie", solid: true },
+      { label: "HTTP-only Cookies", icon: "fa-cookie", solid: true },
+      { label: "Password Reset", icon: "fa-unlock-keyhole", solid: true },
       { label: "Protected Routes", icon: "fa-route", solid: true },
       { label: "RBAC", icon: "fa-user-shield", solid: true },
     ],
@@ -56,6 +58,7 @@ const techStack = [
       { label: "Mongoose", icon: "fa-diagram-project", solid: true },
       { label: "MySQL", icon: "fa-database", solid: true },
       { label: "MongoDB Atlas", icon: "fa-earth-americas", solid: true },
+      { label: "Database Design", icon: "fa-table", solid: true },
     ],
   },
   {
@@ -88,6 +91,7 @@ const techStack = [
       { label: "Git & GitHub", icon: "fa-github" },
       { label: "Git Workflow", icon: "fa-git-alt" },
       { label: "Postman", icon: "fa-paper-plane", solid: true },
+      { label: "Figma", icon: "fa-figma" },
       { label: "Cloudinary", icon: "fa-cloud", solid: true },
       { label: "Nodemailer", icon: "fa-envelope", solid: true },
       { label: "Resend", icon: "fa-paper-plane", solid: true },

@@ -8,17 +8,13 @@ const experienceData = [
   {
     company: "ZA Charity Feed Foundation",
     role: "Full Stack Developer Intern",
-    duration: "15 July 2026 — Present",
+    duration: "July 15, 2026 — Present (6+ Months)",
     current: true,
     responsibilities: [
-      "Developing full-stack web applications using React.js, Next.js, Node.js, Express.js, MongoDB, and Mongoose.",
-      "Building secure REST APIs with JWT, OTP, and cookie-based authentication.",
-      "Creating responsive and modern user interfaces.",
-      "Integrating Cloudinary for media management.",
-      "Testing APIs with Postman.",
-      "Deploying applications on Vercel and Render.",
-      "Managing MongoDB Atlas databases.",
-      "Debugging, optimizing performance, and implementing new features.",
+      "Built and delivered 5 full-stack web applications using Next.js, React.js, Node.js, Express.js, and MongoDB in a professional development environment.",
+      "Developed and integrated responsive frontend interfaces, RESTful backend APIs, database models, and secure authentication systems (JWT, HTTP-only cookies, Google OAuth 2.0, OTP & RBAC).",
+      "Collaborated with a cross-functional team of 5–10 developers to coordinate tasks, communicate technical requirements, and streamline development workflows.",
+      "Executed end-to-end feature implementation, API integration, Cloudinary media management, Postman testing, debugging, and production deployment on Vercel & Render.",
     ],
   },
 ];

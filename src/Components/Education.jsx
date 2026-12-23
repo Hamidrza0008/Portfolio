@@ -6,18 +6,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 const educationData = [
   {
-    degree: "Secondary (10th)",
+    degree: "Secondary (10th) — CBSE",
     duration: "Completed in 2021",
+    score: "72%",
   },
   {
-    degree: "Higher Secondary (12th)",
+    degree: "Higher Secondary (12th) — CBSE",
     duration: "Completed in 2023",
+    score: "70%",
   },
   {
-    degree: "Bachelor of Technology (B.Tech) — Computer Science",
+    degree: "Bachelor of Technology (B.Tech) — Computer Science & Engineering",
     institution: "Chhatrapati Shivaji Maharaj University (CSMU)",
-    duration: "September 2023 — Present",
-    note: "Currently pursuing 7th Semester (Fourth Year)",
+    duration: "2023 — Present",
+    score: "CGPA: 7.0+",
+    note: "Final Year (7th Semester)",
     current: true,
   },
 ];
@@ -156,7 +159,14 @@ export default function Education() {
                 {edu.institution && (
                   <p className="text-gray-300 font-medium text-sm sm:text-base">{edu.institution}</p>
                 )}
-                <p className="text-gray-500 text-xs sm:text-sm mt-2 tracking-wide">{edu.duration}</p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2">
+                  <p className="text-gray-500 text-xs sm:text-sm tracking-wide">{edu.duration}</p>
+                  {edu.score && (
+                    <span className="text-xs font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-2.5 py-0.5 rounded-full">
+                      {edu.score}
+                    </span>
+                  )}
+                </div>
                 {edu.note && (
                   <p className="text-gray-400 text-xs sm:text-sm mt-2 italic">{edu.note}</p>
                 )}

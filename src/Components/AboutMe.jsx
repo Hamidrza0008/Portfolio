@@ -80,28 +80,31 @@ export default function AboutMe() {
 
         <div ref={rightRef} className="w-full lg:max-w-2xl flex flex-col justify-center space-y-6 text-center lg:text-left">
           <h2 className="text-2xl sm:text-3xl font-bold text-white">
-            I'm a <span className="text-orange-400">Front End Focused - Full-Stack Developer</span> based in Mumbai.
+            I'm a <span className="text-orange-400">Full-Stack Developer</span> based in Mumbai.
           </h2>
 
           <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-            As a B.Tech Computer Science student at Chhatrapati Shivaji Maharaj University (CSMU), I have transitioned from building basic layouts to crafting high-performance, complex full-stack web applications.
+            I'm a final-year B.Tech Computer Science and Engineering student at Chhatrapati Shivaji Maharaj University (CSMU) with <strong>6+ months</strong> of hands-on industry experience building and deploying scalable, user-focused web applications.
           </p>
 
           <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-            My specialization lies in building premium, interactive user interfaces using <strong>React.js</strong>, <strong>Next.js</strong>, and <strong>Tailwind CSS</strong>, seamlessly integrated with robust backends and <strong>MySQL</strong> databases. I leverage tools like <strong>GSAP</strong> and <strong>Redux Toolkit</strong> to build smooth, state-driven user experiences.
+            I specialize in full-stack development using <strong>Next.js</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, <strong>MongoDB</strong>, <strong>MySQL</strong>, and <strong>Tailwind CSS</strong> — paired with secure authentication systems including <strong>JWT</strong>, <strong>HTTP-only Cookies</strong>, <strong>Google OAuth 2.0</strong>, <strong>Email OTP Verification</strong>, and <strong>RBAC</strong>.
           </p>
 
           <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-            With a focus on writing clean, scalable architecture and utilizing modern AI-driven developer workflows, I build solutions that maintain high-quality design integrity and fluid responsive layouts.
+            Experienced in delivering <strong>5 full-stack projects</strong> and collaborating with cross-functional teams of <strong>5–10 developers</strong>, I handle everything from responsive UI design and RESTful APIs to database modeling, testing, and production deployments on <strong>Vercel</strong> and <strong>Render</strong>.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-4">
-            <button className="w-full sm:w-36 h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90">
+            <button
+              className="w-full sm:w-36 h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90 cursor-pointer"
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            >
               Hire Me
             </button>
 
             <button
-              className="w-full sm:w-40 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300"
+              className="w-full sm:w-40 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer"
               onClick={() =>
                 window.open(`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`, "_blank")
               }
