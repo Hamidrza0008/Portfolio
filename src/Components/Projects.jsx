@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
-import lotuscakesin from "../assets/projectImg/Lotus Cakes.png";
-import ecommerce from "../assets/projectImg/E-Commerce.png";
-import collegeos from "../assets/projectImg/collegeos.png";
-import devreview from "../assets/projectImg/devreview.png";
+import lotuscakesin from "../assets/projectImg/Lotus Cakes.webp";
+import ecommerce from "../assets/projectImg/E-Commerce.webp";
+import collegeos from "../assets/projectImg/collegeos.webp";
+import devreview from "../assets/projectImg/devreview.webp";
 
 const projectsData = [
   {

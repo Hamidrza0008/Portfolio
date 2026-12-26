@@ -6,6 +6,7 @@ export default function Contact() {
   const leftRef = useRef(null);
   const rightRef = useRef(null);
   const [copied, setCopied] = useState(null);
+  const [form, setForm] = useState({ name: "", subject: "", message: "" });
 
   const handleCopy = async (value, label) => {
     try {
@@ -17,9 +18,28 @@ export default function Contact() {
     }
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      form.subject.trim() || `Portfolio Inquiry from ${form.name.trim() || "Visitor"}`
+    );
+    const body = encodeURIComponent(
+      `Hi Hamid,\n\n${form.message.trim()}\n\nBest,\n${form.name.trim() || "Visitor"}`
+    );
+    window.location.href = `mailto:hamidrza0008@gmail.com?subject=${subject}&body=${body}`;
+  };
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      gsap.set([leftRef.current, rightRef.current], { opacity: 1, y: 0 });
+      return;
+    }
 
     const leftAnim = gsap.fromTo(
       leftRef.current,
@@ -67,60 +87,63 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-10">
-          <div ref={leftRef} className="text-center md:text-left space-y-4">
-            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-4 py-1.5 rounded-full">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-              Open to internship &amp; full-time opportunities
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white max-w-md">
-              Let's build something great, together.
-            </h3>
-            <p className="text-gray-400 text-sm sm:text-base max-w-md">
-              Reach out directly and I'll get back to you as soon as possible.
-            </p>
-          </div>
-
-          <div ref={rightRef} className="flex flex-col items-center md:items-end gap-3.5 w-full md:w-auto">
-            <div className="flex items-center gap-2 w-full md:w-auto">
-              <a
-                href="mailto:hamidrza0008@gmail.com"
-                className="flex-1 md:w-72 flex items-center justify-center gap-3 h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90 text-sm sm:text-base px-4"
-              >
-                <i className="fa-solid fa-envelope"></i>
-                <span className="truncate">hamidrza0008@gmail.com</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy("hamidrza0008@gmail.com", "email")}
-                aria-label="Copy email address"
-                title={copied === "email" ? "Copied!" : "Copy email"}
-                className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
-              >
-                <i className={`fa-solid ${copied === "email" ? "fa-check text-green-400" : "fa-copy"}`}></i>
-              </button>
+        <div className="w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          {/* Left Column — Direct Contact & Socials */}
+          <div ref={leftRef} className="space-y-6 text-center lg:text-left">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-4 py-1.5 rounded-full">
+                <span className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse"></span>
+                Open to internship &amp; full-time opportunities
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                Let's build something great, together.
+              </h3>
+              <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto lg:mx-0">
+                Reach out directly via email or phone, or send a quick message using the form.
+              </p>
             </div>
 
-            <div className="flex items-center gap-2 w-full md:w-auto">
-              <a
-                href="tel:+919599424493"
-                className="flex-1 md:w-72 flex items-center justify-center gap-3 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 text-sm sm:text-base px-4"
-              >
-                <i className="fa-solid fa-phone"></i>
-                +91 9599424493
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy("+919599424493", "phone")}
-                aria-label="Copy phone number"
-                title={copied === "phone" ? "Copied!" : "Copy phone number"}
-                className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
-              >
-                <i className={`fa-solid ${copied === "phone" ? "fa-check text-green-400" : "fa-copy"}`}></i>
-              </button>
+            <div className="space-y-3 max-w-md mx-auto lg:mx-0">
+              <div className="flex items-center gap-2">
+                <a
+                  href="mailto:hamidrza0008@gmail.com"
+                  className="flex-1 flex items-center justify-center lg:justify-start gap-3 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 text-sm sm:text-base px-4"
+                >
+                  <i className="fa-solid fa-envelope text-orange-400" aria-hidden="true"></i>
+                  <span className="truncate">hamidrza0008@gmail.com</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy("hamidrza0008@gmail.com", "email")}
+                  aria-label="Copy email address"
+                  title={copied === "email" ? "Copied!" : "Copy email"}
+                  className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
+                >
+                  <i className={`fa-solid ${copied === "email" ? "fa-check text-green-400" : "fa-copy"}`}></i>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href="tel:+919599424493"
+                  className="flex-1 flex items-center justify-center lg:justify-start gap-3 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 text-sm sm:text-base px-4"
+                >
+                  <i className="fa-solid fa-phone text-orange-400" aria-hidden="true"></i>
+                  +91 9599424493
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy("+919599424493", "phone")}
+                  aria-label="Copy phone number"
+                  title={copied === "phone" ? "Copied!" : "Copy phone number"}
+                  className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
+                >
+                  <i className={`fa-solid ${copied === "phone" ? "fa-check text-green-400" : "fa-copy"}`}></i>
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-5 pt-2">
+            <div className="flex items-center justify-center lg:justify-start gap-5 pt-1">
               <a href="https://github.com/Hamidrza0008" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-neutral-400 text-xl hover:text-white transition-all duration-300 hover:scale-110">
                 <i className="fa-brands fa-github"></i>
               </a>
@@ -132,6 +155,66 @@ export default function Contact() {
               </a>
             </div>
           </div>
+
+          {/* Right Column — Quick Message Form */}
+          <form
+            ref={rightRef}
+            onSubmit={handleSubmit}
+            className="w-full space-y-4 bg-black/40 border border-white/10 rounded-2xl p-5 sm:p-6"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="contact-name" className="block text-xs font-medium text-neutral-300 mb-1.5">
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
+                  placeholder="John Doe"
+                  className="w-full h-11 px-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none transition"
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-subject" className="block text-xs font-medium text-neutral-300 mb-1.5">
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  value={form.subject}
+                  onChange={(e) => setForm((prev) => ({ ...prev, subject: e.target.value }))}
+                  placeholder="Project / Role"
+                  className="w-full h-11 px-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="contact-message" className="block text-xs font-medium text-neutral-300 mb-1.5">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                required
+                value={form.message}
+                onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
+                placeholder="Tell me about your project or opportunity..."
+                className="w-full p-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none transition resize-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full h-12 inline-flex items-center justify-center gap-2 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-95 cursor-pointer text-sm sm:text-base"
+            >
+              <i className="fa-solid fa-paper-plane text-xs" aria-hidden="true" />
+              <span>Send Message</span>
+            </button>
+          </form>
         </div>
       </div>
     </section>
