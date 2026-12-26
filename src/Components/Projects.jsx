@@ -133,23 +133,22 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="w-full bg-black text-white scroll-mt-20 py-16 overflow-hidden"
+      className="w-full bg-black text-white scroll-mt-20 py-14 overflow-hidden"
     >
-      <div className="max-w-screen-xl mx-auto px-6 md:px-14">
-        <div className="text-center mb-8">
+      <div className="max-w-5xl mx-auto px-6 md:px-10">
+        <div className="text-center mb-6">
           <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
             Projects
           </h2>
-          <p className="text-white text-center pt-3 max-w-2xl mx-auto text-sm sm:text-base opacity-90">
-            Explore my portfolio of responsive and interactive web applications that
-            showcase my skills in Next.js, React, Node.js, and modern full-stack development.
+          <p className="text-neutral-300 text-center pt-2 max-w-xl mx-auto text-sm opacity-90">
+            Selected full-stack and frontend builds. Click any card for architecture details.
           </p>
         </div>
 
         <div
           role="tablist"
           aria-label="Filter projects by type"
-          className="flex flex-wrap items-center justify-center gap-2 mb-8"
+          className="flex flex-wrap items-center justify-center gap-2 mb-7"
         >
           {PROJECT_FILTERS.map((filter) => {
             const isSelected = activeFilter === filter;
@@ -160,9 +159,9 @@ export default function Projects() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border ${
+                className={`px-3.5 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer border ${
                   isSelected
-                    ? "bg-gradient-to-r from-orange-500 to-red-600 text-white border-transparent shadow-[0_0_16px_rgba(249,115,22,0.35)]"
+                    ? "bg-gradient-to-r from-orange-500 to-red-600 text-white border-transparent shadow-[0_0_14px_rgba(249,115,22,0.35)]"
                     : "bg-white/5 text-neutral-300 border-white/10 hover:bg-white/10 hover:text-white"
                 }`}
               >
@@ -172,14 +171,14 @@ export default function Projects() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full py-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
           {filteredProjects.map((proj, index) => (
             <article
               key={proj.title}
               ref={(el) => (cardsRef.current[index] = el)}
-              className={`group flex flex-col bg-white/5 backdrop-blur-lg border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-500/40 hover:shadow-[0_0_28px_rgba(249,115,22,0.22)] ${
+              className={`group flex flex-col bg-white/[0.04] backdrop-blur-lg border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-[0_0_22px_rgba(249,115,22,0.18)] ${
                 proj.featured
-                  ? "border-orange-500/40 shadow-[0_0_25px_rgba(249,115,22,0.12)]"
+                  ? "border-orange-500/35 shadow-[0_0_20px_rgba(249,115,22,0.10)]"
                   : "border-white/10"
               }`}
             >
@@ -187,64 +186,65 @@ export default function Projects() {
                 type="button"
                 onClick={() => setSelectedProject(proj)}
                 aria-label={`View full details for ${proj.title}`}
-                className="relative overflow-hidden aspect-video w-full border-b border-white/10 cursor-pointer text-left"
+                className="relative overflow-hidden h-44 sm:h-48 w-full border-b border-white/10 cursor-pointer text-left"
               >
                 {proj.featured && (
-                  <span className="absolute top-3 left-3 z-10 flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white px-3 py-1 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.5)]">
-                    <i className="fa-solid fa-star text-[10px]" aria-hidden="true"></i>
-                    Featured Project
+                  <span className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 text-[11px] font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white px-2.5 py-0.5 rounded-full shadow">
+                    <i className="fa-solid fa-star text-[9px]" aria-hidden="true"></i>
+                    Featured
                   </span>
                 )}
                 <img
                   src={proj.img}
                   alt={proj.title}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
               </button>
 
-              <div className="p-6 flex-grow flex flex-col justify-between gap-6">
-                <div>
+              <div className="p-4 sm:p-5 flex-grow flex flex-col justify-between gap-4">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xl sm:text-2xl font-bold text-orange-400 group-hover:text-orange-300 transition-colors duration-300">
+                    <h3 className="text-lg sm:text-xl font-bold text-orange-400 group-hover:text-orange-300 transition-colors duration-200">
                       {proj.title}
                     </h3>
-                    <span className="text-[11px] font-medium text-neutral-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-medium text-neutral-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
                       {proj.category}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-300 mt-3 leading-relaxed line-clamp-3">
+                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed line-clamp-2">
                     {proj.desc}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(proj)}
-                    className="mt-2 text-xs font-semibold text-orange-400 hover:text-orange-300 transition-colors cursor-pointer inline-flex items-center gap-1"
-                  >
-                    Read more
-                    <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
-                  </button>
                 </div>
 
-                <div>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {proj.tags.map((tag) => (
+                <div className="space-y-3.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {proj.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs font-medium bg-orange-500/10 text-orange-400 px-3 py-1 rounded-full border border-orange-500/20"
+                        className="text-[11px] font-medium bg-orange-500/10 text-orange-300 px-2.5 py-0.5 rounded-full border border-orange-500/20"
                       >
                         {tag}
                       </span>
                     ))}
+                    {proj.tags.length > 3 && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(proj)}
+                        className="text-[11px] font-medium text-neutral-400 hover:text-orange-400 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 cursor-pointer transition-colors"
+                      >
+                        +{proj.tags.length - 3} more
+                      </button>
+                    )}
                   </div>
 
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2.5">
                     <a
                       href={proj.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 text-center text-sm font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white py-3 px-4 rounded-xl transition-all duration-300 hover:shadow-[0_0_18px_rgba(249,115,22,0.45)] hover:opacity-95"
+                      className="flex-1 text-center text-xs sm:text-sm font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white py-2 px-3 rounded-lg transition-all duration-200 hover:shadow-[0_0_16px_rgba(249,115,22,0.4)] hover:opacity-95"
                     >
                       Live Demo
                     </a>
@@ -252,10 +252,18 @@ export default function Projects() {
                       href={proj.codeLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 text-center text-sm font-semibold bg-white/5 hover:bg-white/10 text-white py-3 px-4 rounded-xl border border-white/10 transition-colors duration-300"
+                      className="flex-1 text-center text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 text-white py-2 px-3 rounded-lg border border-white/10 transition-colors duration-200"
                     >
-                      Source Code
+                      Code
                     </a>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(proj)}
+                      aria-label={`Details for ${proj.title}`}
+                      className="px-3 py-2 text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white rounded-lg border border-white/10 transition-colors cursor-pointer"
+                    >
+                      Details
+                    </button>
                   </div>
                 </div>
               </div>
