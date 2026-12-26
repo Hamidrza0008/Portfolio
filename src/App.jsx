@@ -19,15 +19,15 @@ function App() {
       <main>
         <Hero />
         <hr className='border-white/10' />
-        <Skills />
+        <Projects />
         <hr className='border-white/10' />
         <Experience />
         <hr className='border-white/10' />
-        <Education />
-        <hr className='border-white/10' />
-        <Projects />
+        <Skills />
         <hr className='border-white/10' />
         <AboutMe />
+        <hr className='border-white/10' />
+        <Education />
         <hr className='border-white/10' />
         <Contact />
       </main>

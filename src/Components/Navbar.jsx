@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 
-const NAV_ITEMS = ["home", "skills", "experience", "education", "projects", "about", "contact"];
+const NAV_ITEMS = ["home", "projects", "experience", "skills", "about", "education", "contact"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
