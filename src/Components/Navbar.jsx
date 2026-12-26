@@ -56,6 +56,11 @@ export default function Navbar() {
 
   // GSAP entrance animation for desktop nav
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
     if (window.innerWidth >= 768) {
       gsap.fromTo(
         ".nav-item",

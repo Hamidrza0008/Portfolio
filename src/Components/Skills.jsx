@@ -113,6 +113,14 @@ export default function Skills() {
     if (!container) return;
 
     const cards = container.querySelectorAll(".skill-card");
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      gsap.set(cards, { opacity: 1, scale: 1, y: 0 });
+      return;
+    }
+
     gsap.set(cards, { opacity: 0, scale: 0.9, y: 24 });
 
     let revealed = false;

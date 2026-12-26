@@ -44,10 +44,19 @@ const projectsData = [
 
 export default function Projects() {
   const cardsRef = useRef([]);
+  const dialogRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     const cards = cardsRef.current.filter(Boolean);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      gsap.set(cards, { opacity: 1, y: 0 });
+      return;
+    }
+
     gsap.set(cards, { opacity: 0, y: 36 });
 
     const observer = new IntersectionObserver(
@@ -73,15 +82,19 @@ export default function Projects() {
   }, []);
 
   useEffect(() => {
-    if (!selectedProject) return;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setSelectedProject(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (selectedProject) {
+      if (!dialog.open) dialog.showModal();
+      document.body.style.overflow = "hidden";
+    } else {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = "";
+    }
+
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
     };
   }, [selectedProject]);
 
@@ -188,18 +201,17 @@ export default function Projects() {
         </div>
       </div>
 
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-neutral-950 border border-white/15 rounded-2xl shadow-2xl"
-          >
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="project-modal-title"
+        onClose={() => setSelectedProject(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setSelectedProject(null);
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto bg-neutral-950 text-white border border-white/15 rounded-2xl shadow-2xl p-0 backdrop:bg-black/80 backdrop:backdrop-blur-md"
+      >
+        {selectedProject && (
+          <div>
             <div className="relative aspect-video w-full border-b border-white/10 overflow-hidden">
               <img
                 src={selectedProject.img}
@@ -263,8 +275,8 @@ export default function Projects() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }

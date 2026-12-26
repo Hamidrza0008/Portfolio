@@ -57,6 +57,15 @@ export default function Education() {
     });
     if (timeline) resizeObserver.observe(timeline);
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      gsap.set(nodes, { opacity: 1, x: 0 });
+      gsap.set(lineRef.current, { scaleY: 1 });
+      return () => resizeObserver.disconnect();
+    }
+
     const nodeTween = gsap.fromTo(
       nodes,
       { opacity: 0, x: -30 },

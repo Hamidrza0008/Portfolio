@@ -51,6 +51,15 @@ export default function Experience() {
     });
     if (timeline) resizeObserver.observe(timeline);
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      gsap.set(cards, { opacity: 1, x: 0 });
+      gsap.set(lineRef.current, { scaleY: 1 });
+      return () => resizeObserver.disconnect();
+    }
+
     const cardTween = gsap.fromTo(
       cards,
       { opacity: 0, x: -30 },

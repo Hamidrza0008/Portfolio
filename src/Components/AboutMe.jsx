@@ -10,6 +10,14 @@ export default function AboutMe() {
   const rightRef = useRef(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      gsap.set([leftRef.current, rightRef.current], { opacity: 1, x: 0 });
+      return;
+    }
+
     gsap.to(floatRef.current, {
       y: -20,
       duration: 3,
