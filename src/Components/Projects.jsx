@@ -10,42 +10,74 @@ const projectsData = [
   {
     img: devreview,
     featured: true,
+    category: "Full-Stack",
     title: "DevReview",
     desc: "Full-stack developer community platform where users showcase projects, explore and review community work, like, follow developers, and manage profiles. Implements JWT, Google OAuth, Email OTP verification, and RBAC with complete project CRUD and social features — deployed on Vercel and Render with MongoDB Atlas.",
+    highlights: [
+      "JWT, Google OAuth 2.0, Email OTP verification, and Role-Based Access Control (RBAC)",
+      "Full project CRUD, developer follow/like interactions, and community reviews",
+      "Deployed across Vercel (frontend), Render (API), and MongoDB Atlas",
+    ],
     tags: ["Next.js", "Node.js", "Express.js", "MongoDB Atlas", "JWT & OAuth", "Resend"],
     liveLink: "https://dev-re-view.vercel.app",
     codeLink: "https://github.com/Hamidrza0008/DevReview",
   },
   {
     img: lotuscakesin,
+    category: "Full-Stack",
     title: "Lotus Cakes",
     desc: "Lotus Cakes is a full-stack e-commerce web application developed for online cake ordering and management. The platform allows users to browse products, add items to the cart, place orders, and manage their accounts securely through authentication. An admin dashboard is provided for managing products, orders, and users. The project is built using Next.js, React.js, JavaScript, Tailwind CSS, MySQL, and JWT Authentication. The application is deployed on Vercel, while the MySQL database is hosted on Railway, ensuring reliable performance and scalability.",
+    highlights: [
+      "Customer ordering flow with cart, checkout, and JWT-secured user accounts",
+      "Admin dashboard for managing products, orders, and users",
+      "Next.js + Tailwind CSS deployed on Vercel with MySQL hosted on Railway",
+    ],
     tags: ["Next.js", "React.js", "Tailwind CSS", "MySQL", "JWT"],
     liveLink: "https://lotuscakesin.vercel.app/",
     codeLink: "https://github.com/Hamidrza0008/Lotus-Cakes",
   },
   {
     img: collegeos,
+    category: "Full-Stack",
     title: "College OS",
     desc: "AI-powered digital campus platform centralizing academic and campus workflows for students and faculty using Next.js, React.js, Node.js, Express.js, and MongoDB. Features role-based dashboards with timetable, attendance, marks, notices, assignments, events, student profiles, Lost & Found, and AI-powered campus assistance.",
+    highlights: [
+      "Role-based student and faculty dashboards for timetable, attendance, and marks",
+      "Centralized notices, assignments, events, and Lost & Found workflows",
+      "Integrated Campus AI assistance backed by Node.js, Express.js, and MongoDB Atlas",
+    ],
     tags: ["Next.js", "Node.js", "Express.js", "MongoDB Atlas", "JWT", "Campus AI"],
     liveLink: "https://collage-os-nu.vercel.app",
     codeLink: "https://github.com/Hamidrza0008/Collage-OS",
   },
   {
     img: ecommerce,
+    category: "Frontend",
     title: "E-Commerce",
     desc: "Elite E-commerce platform built with React, Tailwind CSS, and Redux Toolkit. Features include secure Authentication (Login/Logout), Protected Routes, and dynamic State Management for Cart and Wishlist. Integrated with React Router for seamless navigation across multiple premium-designed pages for a high-performance experience.",
+    highlights: [
+      "Redux Toolkit state management for Cart, Wishlist, and Auth flows",
+      "Protected Routes and multi-page navigation via React Router",
+      "Responsive UI built with React and Tailwind CSS",
+    ],
     tags: ["React", "Redux Toolkit", "Tailwind CSS", "React Router"],
     liveLink: "https://hamidrza0008.github.io/E-Commerce/",
     codeLink: "https://github.com/Hamidrza0008/E-Commerce",
   },
 ];
 
+const PROJECT_FILTERS = ["All", "Full-Stack", "Frontend"];
+
 export default function Projects() {
   const cardsRef = useRef([]);
   const dialogRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const filteredProjects =
+    activeFilter === "All"
+      ? projectsData
+      : projectsData.filter((proj) => proj.category === activeFilter);
 
   useEffect(() => {
     const cards = cardsRef.current.filter(Boolean);
@@ -79,7 +111,7 @@ export default function Projects() {
 
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
-  }, []);
+  }, [activeFilter]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -104,7 +136,7 @@ export default function Projects() {
       className="w-full bg-black text-white scroll-mt-20 py-16 overflow-hidden"
     >
       <div className="max-w-screen-xl mx-auto px-6 md:px-14">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
             Projects
           </h2>
@@ -114,8 +146,34 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full py-6">
-          {projectsData.map((proj, index) => (
+        <div
+          role="tablist"
+          aria-label="Filter projects by type"
+          className="flex flex-wrap items-center justify-center gap-2 mb-8"
+        >
+          {PROJECT_FILTERS.map((filter) => {
+            const isSelected = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveFilter(filter)}
+                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border ${
+                  isSelected
+                    ? "bg-gradient-to-r from-orange-500 to-red-600 text-white border-transparent shadow-[0_0_16px_rgba(249,115,22,0.35)]"
+                    : "bg-white/5 text-neutral-300 border-white/10 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full py-4">
+          {filteredProjects.map((proj, index) => (
             <article
               key={proj.title}
               ref={(el) => (cardsRef.current[index] = el)}
@@ -133,7 +191,7 @@ export default function Projects() {
               >
                 {proj.featured && (
                   <span className="absolute top-3 left-3 z-10 flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white px-3 py-1 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.5)]">
-                    <i className="fa-solid fa-star text-[10px]"></i>
+                    <i className="fa-solid fa-star text-[10px]" aria-hidden="true"></i>
                     Featured Project
                   </span>
                 )}
@@ -148,9 +206,14 @@ export default function Projects() {
 
               <div className="p-6 flex-grow flex flex-col justify-between gap-6">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-orange-400 group-hover:text-orange-300 transition-colors duration-300">
-                    {proj.title}
-                  </h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-orange-400 group-hover:text-orange-300 transition-colors duration-300">
+                      {proj.title}
+                    </h3>
+                    <span className="text-[11px] font-medium text-neutral-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+                      {proj.category}
+                    </span>
+                  </div>
                   <p className="text-sm text-gray-300 mt-3 leading-relaxed line-clamp-3">
                     {proj.desc}
                   </p>
@@ -160,7 +223,7 @@ export default function Projects() {
                     className="mt-2 text-xs font-semibold text-orange-400 hover:text-orange-300 transition-colors cursor-pointer inline-flex items-center gap-1"
                   >
                     Read more
-                    <i className="fa-solid fa-arrow-right text-[10px]"></i>
+                    <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
                   </button>
                 </div>
 
@@ -181,7 +244,7 @@ export default function Projects() {
                       href={proj.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative flex-1 text-center text-sm font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white py-3 px-4 rounded-xl transition-all duration-300 hover:shadow-[0_0_15px_rgba(239,68,68,0.5)] overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-transform before:duration-1000 hover:before:translate-x-full"
+                      className="flex-1 text-center text-sm font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white py-3 px-4 rounded-xl transition-all duration-300 hover:shadow-[0_0_18px_rgba(249,115,22,0.45)] hover:opacity-95"
                     >
                       Live Demo
                     </a>
@@ -243,6 +306,22 @@ export default function Projects() {
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
                 {selectedProject.desc}
               </p>
+
+              {selectedProject.highlights && (
+                <div className="space-y-2 pt-1">
+                  <p className="text-xs uppercase tracking-wider text-neutral-400 font-semibold">
+                    Key Highlights
+                  </p>
+                  <ul className="space-y-1.5">
+                    {selectedProject.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-gray-300">
+                        <i className="fa-solid fa-check text-orange-500 text-xs mt-1.5 shrink-0" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="flex flex-wrap gap-2">
                 {selectedProject.tags.map((tag) => (
