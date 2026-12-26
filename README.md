@@ -1,16 +1,39 @@
-# React + Vite
+# Hamid Rza — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal developer portfolio showcasing my skills, experience, education, and full-stack projects.
 
-Currently, two official plugins are available:
+🔗 **Live:** [hamidrza0008.github.io/Portfolio](https://hamidrza0008.github.io/Portfolio/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+- **Frontend:** React 19, Vite, Tailwind CSS v4
+- **Animations:** GSAP, custom cursor & typewriter effects
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Sections
 
-## Expanding the ESLint configuration
+- **Hero** — Introduction, role typewriter, and resume download
+- **Skills** — Frontend, backend, databases, and tools
+- **Experience & Education** — Work history and academic background
+- **Projects** — Featured full-stack & frontend builds with live demos and source links
+- **About Me & Contact** — Bio and contact links
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Featured Projects
+
+- **DevReview** — Developer community platform to showcase and review projects ([Live](https://dev-re-view.vercel.app) | [Code](https://github.com/Hamidrza0008/DevReview))
+- **Lotus Cakes** — Full-stack online cake ordering & admin platform ([Live](https://lotuscakesin.vercel.app/) | [Code](https://github.com/Hamidrza0008/Lotus-Cakes))
+- **College OS** — AI-powered digital campus platform ([Live](https://collage-os-nu.vercel.app) | [Code](https://github.com/Hamidrza0008/Collage-OS))
+- **E-Commerce** — React + Redux Toolkit shopping platform ([Live](https://hamidrza0008.github.io/E-Commerce/) | [Code](https://github.com/Hamidrza0008/E-Commerce))
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Build & Deploy
+
+```bash
+npm run build
+npm run deploy
+```
