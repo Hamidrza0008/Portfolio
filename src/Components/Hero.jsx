@@ -13,12 +13,21 @@ export default function Hero() {
   const rightRef = useRef(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+      gsap.set([leftRef.current, rightRef.current], { opacity: 1, y: 0, scale: 1 });
+      return;
+    }
+
     const floatTween = gsap.to(floatRef.current, {
-      y: -15,
-      duration: 3,
+      y: -12,
+      duration: 3.2,
       repeat: -1,
       yoyo: true,
-      ease: "power1.inOut"
+      ease: "power1.inOut",
     });
 
     const leftTween = gsap.fromTo(
@@ -29,7 +38,7 @@ export default function Hero() {
         y: 0,
         duration: 0.65,
         ease: "power3.out",
-        clearProps: "transform"
+        clearProps: "transform",
       }
     );
 
@@ -41,7 +50,7 @@ export default function Hero() {
         scale: 1,
         duration: 0.75,
         ease: "power3.out",
-        clearProps: "transform"
+        clearProps: "transform",
       }
     );
 
@@ -53,69 +62,215 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="w-full min-h-screen bg-black flex items-center overflow-hidden">
-      <div className="w-full max-w-screen-xl mx-auto px-6 md:px-14 pt-24 pb-12 sm:pt-28 lg:py-0 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-10">
-      
-      <div ref={leftRef} className="text-white max-w-xl xl:max-w-2xl space-y-3 lg:space-y-6 flex flex-col items-center lg:items-start justify-center text-center lg:text-left order-2 lg:order-1 z-30 w-full mt-[-20px] lg:mt-0">
-        <p className="text-sm sm:text-lg tracking-wider text-gray-400 uppercase font-medium">Hi, I am</p>
-        <p className="text-3xl sm:text-5xl font-extrabold tracking-tight">Hamid Rza</p>
-        <h1 className="text-2xl sm:text-5xl xl:text-6xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[36px] sm:min-h-[60px] whitespace-nowrap">
-          <TypeWriter text="Full-Stack Developer" speed={90} />
-        </h1>
+    <section
+      id="home"
+      className="relative w-full min-h-[100dvh] bg-black flex items-center overflow-hidden"
+    >
+      {/* Subtle ambient backdrop & grid texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_45%,rgba(249,115,22,0.10),transparent_55%),radial-gradient(ellipse_at_15%_80%,rgba(220,38,38,0.06),transparent_50%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:48px_48px]"
+      />
 
-        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto pt-1 sm:pt-2">
-          <button
-            type="button"
-            className="w-full sm:w-36 h-11 sm:h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90 cursor-pointer text-sm sm:text-base"
-            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+      <div className="relative w-full max-w-screen-xl mx-auto px-6 md:px-14 pt-24 pb-14 sm:pt-28 lg:py-0 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-10 lg:gap-12">
+        {/* Left Column */}
+        <div
+          ref={leftRef}
+          className="text-white max-w-xl xl:max-w-2xl space-y-4 lg:space-y-5 flex flex-col items-center lg:items-start justify-center text-center lg:text-left order-2 lg:order-1 z-30 w-full"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-neutral-300 font-medium">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
+            <span>Open to Full-Stack Opportunities</span>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-sm sm:text-base tracking-widest text-neutral-400 uppercase font-medium">
+              Hi, I am
+            </p>
+            <p className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight">
+              Hamid Rza
+            </p>
+          </div>
+
+          <h1 className="text-2xl sm:text-4xl xl:text-5xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[36px] sm:min-h-[54px] whitespace-nowrap">
+            <TypeWriter text="Full-Stack Developer" speed={90} />
+          </h1>
+
+          <p className="text-neutral-400 text-sm sm:text-base max-w-lg leading-relaxed">
+            Building fast, scalable web applications with Next.js, React, Node.js,
+            and modern databases — from clean UI to production APIs.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto pt-1">
+            <button
+              type="button"
+              className="w-full sm:w-40 h-11 sm:h-12 inline-flex items-center justify-center gap-2 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_24px_rgba(249,115,22,0.45)] hover:opacity-95 cursor-pointer text-sm sm:text-base"
+              onClick={() =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
+              <span>Hire Me</span>
+              <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+            </button>
+
+            <a
+              href={`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-44 h-11 sm:h-12 inline-flex items-center justify-center gap-2 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer text-sm sm:text-base"
+            >
+              <i className="fa-solid fa-download text-xs text-orange-400" aria-hidden="true" />
+              <span>Download CV</span>
+            </a>
+          </div>
+
+          <div className="flex items-center justify-center lg:justify-start gap-3 pt-1">
+            <a
+              href="https://www.instagram.com/hamid___0008"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-neutral-400 text-lg hover:text-pink-500 hover:border-pink-500/40 hover:bg-pink-500/10 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <i className="fa-brands fa-instagram" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/hamid-rza-76303b2a7/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-neutral-400 text-lg hover:text-blue-500 hover:border-blue-500/40 hover:bg-blue-500/10 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <i className="fa-brands fa-linkedin" aria-hidden="true" />
+            </a>
+            <a
+              href="https://github.com/Hamidrza0008"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-neutral-400 text-lg hover:text-white hover:border-white/30 hover:bg-white/10 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <i className="fa-brands fa-github" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="flex items-center w-full max-w-[440px] p-3.5 sm:p-4 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-orange-500/40 hover:shadow-[0_0_24px_rgba(249,115,22,0.12)] text-left mt-1">
+            <div className="flex-1 px-3 sm:px-4">
+              <p className="text-lg sm:text-2xl font-black text-orange-500 sm:whitespace-nowrap">
+                6+ Months
+              </p>
+              <p className="text-neutral-400 text-[10px] sm:text-xs font-medium uppercase tracking-wider mt-0.5 sm:whitespace-nowrap">
+                Internship Experience
+              </p>
+            </div>
+            <div className="shrink-0 px-4 sm:px-6 border-l border-white/10">
+              <p className="text-lg sm:text-2xl font-black text-orange-500 whitespace-nowrap">
+                10+
+              </p>
+              <p className="text-neutral-400 text-[10px] sm:text-xs font-medium uppercase tracking-wider mt-0.5 whitespace-nowrap">
+                Projects
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column — Enhanced Profile Showcase */}
+        <div
+          ref={rightRef}
+          className="relative w-full max-w-[290px] sm:max-w-[360px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[370px] xl:w-[410px] shrink-0 order-1 lg:order-2 z-20 pt-2 sm:pt-6 lg:pt-0"
+        >
+          {/* Ambient radial glow behind avatar */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-6 rounded-full bg-gradient-to-tr from-orange-500/20 via-red-600/10 to-transparent blur-2xl"
+          />
+
+          <div
+            ref={floatRef}
+            className="relative w-full h-full flex justify-center items-center"
           >
-            Hire Me
-          </button>
+            {/* Background decorative assets */}
+            <img
+              className="absolute -z-10 w-[118%] lg:w-[122%] max-w-none opacity-25 lg:opacity-35 motion-safe:animate-pulse"
+              src={bgImg}
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              className="absolute w-full max-w-[290px] lg:max-w-[350px] xl:max-w-[390px] opacity-15 lg:opacity-20 pointer-events-none"
+              src={circleImg}
+              alt=""
+              aria-hidden="true"
+            />
 
-          <a
-            href={`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-40 h-11 sm:h-12 flex items-center justify-center font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer text-sm sm:text-base"
-          >
-            Download CV
-          </a>
-        </div>
+            {/* Outer rotating dashed orbital ring */}
+            <div
+              aria-hidden="true"
+              className="absolute w-[216px] h-[216px] sm:w-[270px] sm:h-[270px] lg:w-[300px] lg:h-[300px] xl:w-[332px] xl:h-[332px] rounded-full border border-dashed border-orange-500/30 motion-safe:animate-[spin_30s_linear_infinite]"
+            >
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.9)]" />
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-red-500/80" />
+            </div>
 
-        <div className="flex items-center justify-center lg:justify-start gap-5 pt-1">
-          <a href="https://www.instagram.com/hamid___0008" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-neutral-400 text-xl sm:text-2xl hover:text-pink-500 transition-all duration-300 hover:scale-110">
-            <i className="fa-brands fa-instagram"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/hamid-rza-76303b2a7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-neutral-400 text-xl sm:text-2xl hover:text-blue-500 transition-all duration-300 hover:scale-110">
-            <i className="fa-brands fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/Hamidrza0008" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-neutral-400 text-xl sm:text-2xl hover:text-white transition-all duration-300 hover:scale-110">
-            <i className="fa-brands fa-github"></i>
-          </a>
-        </div>
+            {/* Secondary subtle counter-rotating ring */}
+            <div
+              aria-hidden="true"
+              className="absolute w-[196px] h-[196px] sm:w-[246px] sm:h-[246px] lg:w-[274px] lg:h-[274px] xl:w-[304px] xl:h-[304px] rounded-full border border-white/10"
+            />
 
-        <div className="flex items-center w-full max-w-[440px] p-3 sm:p-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-orange-500/50 hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] text-left mt-2">
-          <div className="flex-1 px-3 sm:px-4">
-            <p className="text-lg sm:text-2xl font-black text-orange-500 sm:whitespace-nowrap">6+ Months</p>
-            <p className="text-neutral-400 text-[10px] sm:text-xs font-medium uppercase tracking-wider mt-0.5 sm:whitespace-nowrap">Internship Experience</p>
+            {/* Gradient-framed Profile Photo */}
+            <div className="relative shrink-0 w-[176px] h-[176px] sm:w-[224px] sm:h-[224px] lg:w-[250px] lg:h-[250px] xl:w-[276px] xl:h-[276px] rounded-full p-[3px] bg-gradient-to-br from-orange-500 via-red-500/80 to-white/15 shadow-[0_0_40px_rgba(249,115,22,0.22)]">
+              <div className="w-full h-full rounded-full overflow-hidden ring-4 ring-black bg-zinc-950">
+                <img
+                  className="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-500 hover:scale-105"
+                  src={profileImg}
+                  alt="Hamid Rza"
+                  width={276}
+                  height={276}
+                  fetchPriority="high"
+                  loading="eager"
+                />
+              </div>
+            </div>
+
+            {/* Floating badge: Top-left code chip */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:flex absolute top-6 left-2 lg:top-8 lg:left-1 items-center justify-center w-10 h-10 rounded-xl bg-zinc-950/90 backdrop-blur-md border border-white/15 text-orange-500 shadow-lg"
+            >
+              <i className="fa-solid fa-code text-sm" />
+            </div>
+
+            {/* Floating badge: Top-right availability/role */}
+            <div className="hidden sm:flex absolute top-8 -right-1 lg:top-10 lg:-right-2 items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-950/90 backdrop-blur-md border border-white/15 shadow-lg">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="text-xs font-medium text-neutral-200 whitespace-nowrap">
+                MERN &amp; Next.js
+              </span>
+            </div>
+
+            {/* Floating badge: Bottom-left stack/focus */}
+            <div className="hidden sm:flex absolute bottom-6 left-0 lg:bottom-8 lg:-left-2 items-center gap-2 px-3.5 py-2 rounded-2xl bg-zinc-950/90 backdrop-blur-md border border-white/15 shadow-lg">
+              <span className="w-7 h-7 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xs">
+                <i className="fa-solid fa-layer-group" aria-hidden="true" />
+              </span>
+              <div className="leading-tight text-left">
+                <p className="text-[10px] uppercase tracking-wider text-neutral-400 font-medium">
+                  Focus
+                </p>
+                <p className="text-xs font-semibold text-white whitespace-nowrap">
+                  Full-Stack Apps
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="shrink-0 px-4 sm:px-6 border-l border-white/10">
-            <p className="text-lg sm:text-2xl font-black text-orange-500 whitespace-nowrap">10+</p>
-            <p className="text-neutral-400 text-[10px] sm:text-xs font-medium uppercase tracking-wider mt-0.5 whitespace-nowrap">Projects</p>
-          </div>
         </div>
-      </div>
-
-      <div ref={rightRef} className="relative w-full max-w-[260px] sm:max-w-[340px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[320px] xl:w-[360px] shrink-0 order-1 lg:order-2 z-20 pt-4 sm:pt-8 lg:pt-0">
-        <div ref={floatRef} className="relative w-full h-full flex justify-center items-center">
-          <img className="absolute -z-10 w-[125%] lg:w-[130%] max-w-none opacity-30 lg:opacity-40 animate-pulse" src={bgImg} alt="" aria-hidden="true" />
-          <img className="w-full max-w-[280px] lg:max-w-[320px] xl:max-w-[360px] opacity-10 lg:opacity-20" src={circleImg} alt="" aria-hidden="true" />
-          <div className="absolute w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] lg:w-[220px] lg:h-[220px] xl:w-[240px] xl:h-[240px] rounded-full overflow-hidden border-2 border-orange-500/40 shadow-[0_0_25px_rgba(249,115,22,0.2)]">
-            <img className="w-full h-full object-cover" src={profileImg} alt="Hamid Rza" />
-          </div>
-        </div>
-      </div>
-
       </div>
     </section>
   );
