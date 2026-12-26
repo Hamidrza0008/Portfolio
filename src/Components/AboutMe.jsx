@@ -1,11 +1,40 @@
 import React, { useRef, useEffect } from "react";
-import bg from "../assets/img/bg.png";
-import circle from "../assets/img/circle.png";
-import profile from "../assets/img/profile.jpeg";
 import gsap from "gsap";
 
+const quickFacts = [
+  {
+    icon: "fa-location-dot",
+    label: "Location",
+    value: "Mumbai, India",
+  },
+  {
+    icon: "fa-graduation-cap",
+    label: "Education",
+    value: "B.Tech CSE (CSMU)",
+  },
+  {
+    icon: "fa-briefcase",
+    label: "Experience",
+    value: "6+ Months Industry",
+  },
+  {
+    icon: "fa-rocket",
+    label: "Shipped",
+    value: "5 Full-Stack Apps",
+  },
+  {
+    icon: "fa-users",
+    label: "Teamwork",
+    value: "5–10 Dev Teams",
+  },
+  {
+    icon: "fa-layer-group",
+    label: "Core Stack",
+    value: "Next.js, MERN & MySQL",
+  },
+];
+
 export default function AboutMe() {
-  const floatRef = useRef(null);
   const leftRef = useRef(null);
   const rightRef = useRef(null);
 
@@ -18,24 +47,16 @@ export default function AboutMe() {
       return;
     }
 
-    gsap.to(floatRef.current, {
-      y: -20,
-      duration: 3,
-      repeat: -1,
-      yoyo: true,
-      ease: "power1.inOut",
-    });
-
     const leftAnim = gsap.fromTo(
       leftRef.current,
-      { opacity: 0, x: -60 },
-      { opacity: 1, x: 0, duration: 1, ease: "power3.out", paused: true }
+      { opacity: 0, x: -40 },
+      { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", paused: true, clearProps: "transform" }
     );
 
     const rightAnim = gsap.fromTo(
       rightRef.current,
-      { opacity: 0, x: 60 },
-      { opacity: 1, x: 0, duration: 1, ease: "power3.out", paused: true }
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", paused: true, clearProps: "transform" }
     );
 
     const observer = new IntersectionObserver(
@@ -63,66 +84,99 @@ export default function AboutMe() {
 
   return (
     <section
-      className="bg-black text-white min-h-screen w-full scroll-mt-20 py-16 flex flex-col justify-center overflow-hidden"
+      className="bg-black text-white w-full scroll-mt-20 py-16 flex flex-col justify-center overflow-hidden"
       id="about"
     >
       <div className="max-w-screen-xl mx-auto px-6 md:px-14 w-full">
-      <div className="text-center mb-12 md:mb-16">
-        <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
-          About Me
-        </h2>
-        <div className="h-1 w-16 bg-orange-500 mx-auto mt-2 rounded-full"></div>
-      </div>
+        <div className="text-center mb-12 md:mb-14">
+          <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+            About Me
+          </h2>
+          <div className="h-1 w-16 bg-orange-500 mx-auto mt-2 rounded-full"></div>
+        </div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full">
-        
-        <div ref={leftRef} className="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[450px]">
-          <div ref={floatRef} className="relative w-full h-full flex justify-center items-center">
-            <img className="absolute -z-10 w-[120%] max-w-none opacity-40 animate-pulse" src={bg} alt="" aria-hidden="true" />
-            <img className="w-full max-w-[380px] opacity-20" src={circle} alt="" aria-hidden="true" />
-            <div className="absolute w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] rounded-full overflow-hidden border-2 border-orange-500/50 shadow-[0_0_30px_rgba(249,115,22,0.3)]">
-              <img className="w-full h-full object-cover" src={profile} alt="Hamid Rza" loading="lazy" />
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14 w-full">
+          {/* Left Column — Developer Bento Quick-Facts */}
+          <div
+            ref={leftRef}
+            className="w-full lg:w-[440px] shrink-0 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-7 space-y-5 shadow-[0_0_30px_rgba(249,115,22,0.08)]"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-orange-400 font-semibold">
+                  Snapshot
+                </p>
+                <h3 className="text-lg font-bold text-white mt-0.5">
+                  Developer Profile
+                </h3>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                Active
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {quickFacts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="p-3.5 rounded-2xl bg-black/50 border border-white/10 hover:border-orange-500/40 transition-colors"
+                >
+                  <div className="flex items-center gap-2 text-orange-400 text-xs font-medium">
+                    <i className={`fa-solid ${fact.icon}`} aria-hidden="true" />
+                    <span className="uppercase tracking-wider text-neutral-400">
+                      {fact.label}
+                    </span>
+                  </div>
+                  <p className="text-sm font-semibold text-white mt-1.5">
+                    {fact.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column — Narrative Bio */}
+          <div
+            ref={rightRef}
+            className="w-full lg:max-w-2xl flex flex-col justify-center space-y-5 text-center lg:text-left"
+          >
+            <h3 className="text-2xl sm:text-3xl font-bold text-white">
+              I'm a <span className="text-orange-400">Full-Stack Developer</span> based in Mumbai.
+            </h3>
+
+            <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+              I'm a final-year B.Tech Computer Science and Engineering student at Chhatrapati Shivaji Maharaj University (CSMU) with <strong>6+ months</strong> of hands-on industry experience building and deploying scalable, user-focused web applications.
+            </p>
+
+            <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+              I specialize in full-stack development using <strong>Next.js</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, <strong>MongoDB</strong>, <strong>MySQL</strong>, and <strong>Tailwind CSS</strong> — paired with secure authentication systems including <strong>JWT</strong>, <strong>HTTP-only Cookies</strong>, <strong>Google OAuth 2.0</strong>, <strong>Email OTP Verification</strong>, and <strong>RBAC</strong>.
+            </p>
+
+            <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+              Experienced in delivering <strong>5 full-stack projects</strong> and collaborating with cross-functional teams of <strong>5–10 developers</strong>, I handle everything from responsive UI design and RESTful APIs to database modeling, testing, and production deployments on <strong>Vercel</strong> and <strong>Render</strong>.
+            </p>
+
+            <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-2">
+              <button
+                type="button"
+                className="w-full sm:w-36 h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90 cursor-pointer"
+                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              >
+                Hire Me
+              </button>
+
+              <a
+                href={`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-40 h-12 flex items-center justify-center font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer"
+              >
+                Download CV
+              </a>
             </div>
           </div>
         </div>
-
-        <div ref={rightRef} className="w-full lg:max-w-2xl flex flex-col justify-center space-y-6 text-center lg:text-left">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">
-            I'm a <span className="text-orange-400">Full-Stack Developer</span> based in Mumbai.
-          </h2>
-
-          <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-            I'm a final-year B.Tech Computer Science and Engineering student at Chhatrapati Shivaji Maharaj University (CSMU) with <strong>6+ months</strong> of hands-on industry experience building and deploying scalable, user-focused web applications.
-          </p>
-
-          <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-            I specialize in full-stack development using <strong>Next.js</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, <strong>MongoDB</strong>, <strong>MySQL</strong>, and <strong>Tailwind CSS</strong> — paired with secure authentication systems including <strong>JWT</strong>, <strong>HTTP-only Cookies</strong>, <strong>Google OAuth 2.0</strong>, <strong>Email OTP Verification</strong>, and <strong>RBAC</strong>.
-          </p>
-
-          <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-            Experienced in delivering <strong>5 full-stack projects</strong> and collaborating with cross-functional teams of <strong>5–10 developers</strong>, I handle everything from responsive UI design and RESTful APIs to database modeling, testing, and production deployments on <strong>Vercel</strong> and <strong>Render</strong>.
-          </p>
-
-          <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-4">
-            <button
-              className="w-full sm:w-36 h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90 cursor-pointer"
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              Hire Me
-            </button>
-
-            <a
-              href={`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-40 h-12 flex items-center justify-center font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer"
-            >
-              Download CV
-            </a>
-          </div>
-        </div>
-
-      </div>
       </div>
     </section>
   );

@@ -2,24 +2,24 @@
 
 .fire {
   position: fixed;
-  width: 20px;
-  height: 20px;
-  background: radial-gradient(circle, orange, red);
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.7), rgba(220, 38, 38, 0.4));
   border-radius: 50%;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  animation: fadeMove 0.6s linear forwards;
+  animation: fadeMove 0.55s linear forwards;
   z-index: 9999;
 }
 
 @keyframes fadeMove {
   0% {
-    opacity: 1;
+    opacity: 0.55;
     transform: translate(-50%, -50%) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -80%) scale(0.1);
+    transform: translate(-50%, -80%) scale(0.15);
   }
 }
 
