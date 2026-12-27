@@ -100,39 +100,39 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:48px_48px]"
       />
 
-      <div className="relative w-full max-w-screen-xl mx-auto px-6 md:px-14 pt-24 pb-14 sm:pt-28 lg:py-0 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-10 lg:gap-12">
+      <div className="relative w-full max-w-screen-xl mx-auto px-4 sm:px-6 md:px-14 pt-20 pb-10 sm:pt-28 lg:py-0 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-6 sm:gap-10 lg:gap-12">
         {/* Left Column */}
         <div
           ref={leftRef}
-          className="text-white max-w-xl xl:max-w-2xl space-y-4 lg:space-y-5 flex flex-col items-center lg:items-start justify-center text-center lg:text-left order-2 lg:order-1 z-30 w-full"
+          className="text-white max-w-xl xl:max-w-2xl space-y-3.5 sm:space-y-4 lg:space-y-5 flex flex-col items-center lg:items-start justify-center text-center lg:text-left order-2 lg:order-1 z-30 w-full"
         >
-          <div className="hero-stagger inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-neutral-300 font-medium">
+          <div className="hero-stagger inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] sm:text-sm text-neutral-300 font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
             <span>Open to Full-Stack Opportunities</span>
           </div>
 
-          <div className="hero-stagger space-y-1.5">
-            <p className="text-sm sm:text-base tracking-widest text-neutral-400 uppercase font-medium">
+          <div className="hero-stagger space-y-1">
+            <p className="text-xs sm:text-base tracking-widest text-neutral-400 uppercase font-medium">
               Hi, I am
             </p>
-            <p className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight">
+            <p className="text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight">
               Hamid Rza
             </p>
           </div>
 
-          <h1 className="hero-stagger text-2xl sm:text-4xl xl:text-5xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[36px] sm:min-h-[54px] whitespace-nowrap">
+          <h1 className="hero-stagger text-2xl sm:text-4xl xl:text-5xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[34px] sm:min-h-[54px] sm:whitespace-nowrap">
             <TypeWriter text="Full-Stack Developer" speed={90} />
           </h1>
 
-          <p className="hero-stagger text-neutral-400 text-sm sm:text-base max-w-lg leading-relaxed">
+          <p className="hero-stagger text-neutral-400 text-xs sm:text-base max-w-md sm:max-w-lg leading-relaxed px-1 sm:px-0">
             Building fast, scalable web applications with Next.js, React, Node.js,
             and modern databases — from clean UI to production APIs.
           </p>
 
-          <div className="hero-stagger flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto pt-1">
+          <div className="hero-stagger grid grid-cols-2 sm:flex sm:flex-row items-center gap-2.5 sm:gap-3 w-full max-w-[340px] sm:max-w-none sm:w-auto pt-1">
             <button
               type="button"
-              className="w-full sm:w-40 h-11 sm:h-12 inline-flex items-center justify-center gap-2 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_24px_rgba(249,115,22,0.45)] hover:opacity-95 cursor-pointer text-sm sm:text-base"
+              className="w-full sm:w-40 h-11 sm:h-12 inline-flex items-center justify-center gap-2 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_24px_rgba(249,115,22,0.45)] hover:opacity-95 cursor-pointer text-xs sm:text-base"
               onClick={() =>
                 document
                   .getElementById("contact")
@@ -140,16 +140,16 @@ export default function Hero() {
               }
             >
               <span>Hire Me</span>
-              <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+              <i className="fa-solid fa-arrow-right text-[11px] sm:text-xs" aria-hidden="true" />
             </button>
 
             <a
               href={`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-44 h-11 sm:h-12 inline-flex items-center justify-center gap-2 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer text-sm sm:text-base"
+              className="w-full sm:w-44 h-11 sm:h-12 inline-flex items-center justify-center gap-2 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer text-xs sm:text-base"
             >
-              <i className="fa-solid fa-download text-xs text-orange-400" aria-hidden="true" />
+              <i className="fa-solid fa-download text-[11px] sm:text-xs text-orange-400" aria-hidden="true" />
               <span>Download CV</span>
             </a>
           </div>
@@ -207,7 +207,7 @@ export default function Hero() {
         {/* Right Column — Enhanced Profile Showcase */}
         <div
           ref={rightRef}
-          className="relative w-full max-w-[290px] sm:max-w-[360px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[370px] xl:w-[410px] shrink-0 order-1 lg:order-2 z-20 pt-2 sm:pt-6 lg:pt-0"
+          className="relative w-full max-w-[215px] sm:max-w-[340px] lg:max-w-none flex justify-center items-center aspect-square lg:w-[370px] xl:w-[410px] shrink-0 order-1 lg:order-2 z-20 pt-1 sm:pt-6 lg:pt-0"
         >
           {/* Ambient radial glow behind avatar */}
           <div
@@ -236,7 +236,7 @@ export default function Hero() {
             {/* Outer rotating dashed orbital ring */}
             <div
               aria-hidden="true"
-              className="absolute w-[216px] h-[216px] sm:w-[270px] sm:h-[270px] lg:w-[300px] lg:h-[300px] xl:w-[332px] xl:h-[332px] rounded-full border border-dashed border-orange-500/30 motion-safe:animate-[spin_30s_linear_infinite]"
+              className="absolute w-[184px] h-[184px] sm:w-[270px] sm:h-[270px] lg:w-[300px] lg:h-[300px] xl:w-[332px] xl:h-[332px] rounded-full border border-dashed border-orange-500/30 motion-safe:animate-[spin_30s_linear_infinite]"
             >
               <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.9)]" />
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-red-500/80" />
@@ -245,11 +245,11 @@ export default function Hero() {
             {/* Secondary subtle counter-rotating ring */}
             <div
               aria-hidden="true"
-              className="absolute w-[196px] h-[196px] sm:w-[246px] sm:h-[246px] lg:w-[274px] lg:h-[274px] xl:w-[304px] xl:h-[304px] rounded-full border border-white/10"
+              className="absolute w-[166px] h-[166px] sm:w-[246px] sm:h-[246px] lg:w-[274px] lg:h-[274px] xl:w-[304px] xl:h-[304px] rounded-full border border-white/10"
             />
 
             {/* Gradient-framed Profile Photo */}
-            <div className="relative shrink-0 w-[176px] h-[176px] sm:w-[224px] sm:h-[224px] lg:w-[250px] lg:h-[250px] xl:w-[276px] xl:h-[276px] rounded-full p-[3px] bg-gradient-to-br from-orange-500 via-red-500/80 to-white/15 shadow-[0_0_40px_rgba(249,115,22,0.22)]">
+            <div className="relative shrink-0 w-[148px] h-[148px] sm:w-[224px] sm:h-[224px] lg:w-[250px] lg:h-[250px] xl:w-[276px] xl:h-[276px] rounded-full p-[3px] bg-gradient-to-br from-orange-500 via-red-500/80 to-white/15 shadow-[0_0_40px_rgba(249,115,22,0.22)]">
               <div className="w-full h-full rounded-full overflow-hidden ring-4 ring-black bg-zinc-950">
                 <img
                   className="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-500 hover:scale-105"

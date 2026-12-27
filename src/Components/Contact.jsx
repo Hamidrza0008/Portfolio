@@ -75,41 +75,41 @@ export default function Contact() {
     <section
       id="contact"
       ref={containerRef}
-      className="bg-black text-white w-full scroll-mt-20 py-16 overflow-hidden"
+      className="bg-black text-white w-full scroll-mt-20 py-12 sm:py-16 overflow-hidden"
     >
-      <div className="max-w-screen-xl mx-auto px-6 md:px-14">
-        <div className="text-center mb-12">
-          <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 md:px-14">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="heading-shine text-3xl sm:text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
             Get In Touch
           </h2>
-          <p className="text-white text-center pt-3 max-w-2xl mx-auto text-sm sm:text-base opacity-90">
+          <p className="text-white text-center pt-2 sm:pt-3 max-w-2xl mx-auto text-xs sm:text-base opacity-90">
             Have a project in mind or an opportunity to discuss? I'd love to hear from you.
           </p>
         </div>
 
-        <div className="w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div className="w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-4 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-start">
           {/* Left Column — Direct Contact & Socials */}
-          <div ref={leftRef} className="space-y-6 text-center lg:text-left">
+          <div ref={leftRef} className="space-y-5 sm:space-y-6 text-center lg:text-left min-w-0">
             <div className="space-y-3">
-              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-4 py-1.5 rounded-full">
-                <span className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse"></span>
+              <span className="inline-flex items-center gap-2 text-[11px] sm:text-sm font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-3.5 sm:px-4 py-1.5 rounded-full">
+                <span className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse shrink-0"></span>
                 Open to internship &amp; full-time opportunities
               </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="text-xl sm:text-3xl font-bold text-white">
                 Let's build something great, together.
               </h3>
-              <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto lg:mx-0">
+              <p className="text-gray-400 text-xs sm:text-base max-w-md mx-auto lg:mx-0">
                 Reach out directly via email or phone, or send a quick message using the form.
               </p>
             </div>
 
             <div className="space-y-3 max-w-md mx-auto lg:mx-0">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <a
                   href="mailto:hamidrza0008@gmail.com"
-                  className="flex-1 flex items-center justify-center lg:justify-start gap-3 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 text-sm sm:text-base px-4"
+                  className="flex-1 min-w-0 flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3 h-11 sm:h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 text-xs sm:text-base px-3.5 sm:px-4"
                 >
-                  <i className="fa-solid fa-envelope text-orange-400" aria-hidden="true"></i>
+                  <i className="fa-solid fa-envelope text-orange-400 shrink-0" aria-hidden="true"></i>
                   <span className="truncate">hamidrza0008@gmail.com</span>
                 </a>
                 <button
@@ -117,18 +117,18 @@ export default function Contact() {
                   onClick={() => handleCopy("hamidrza0008@gmail.com", "email")}
                   aria-label="Copy email address"
                   title={copied === "email" ? "Copied!" : "Copy email"}
-                  className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
+                  className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
                 >
                   <i className={`fa-solid transition-transform duration-200 ${copied === "email" ? "fa-check text-green-400 scale-110" : "fa-copy"}`}></i>
                 </button>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <a
                   href="tel:+919599424493"
-                  className="flex-1 flex items-center justify-center lg:justify-start gap-3 h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 text-sm sm:text-base px-4"
+                  className="flex-1 min-w-0 flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3 h-11 sm:h-12 font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 text-xs sm:text-base px-3.5 sm:px-4"
                 >
-                  <i className="fa-solid fa-phone text-orange-400" aria-hidden="true"></i>
+                  <i className="fa-solid fa-phone text-orange-400 shrink-0" aria-hidden="true"></i>
                   +91 9599424493
                 </a>
                 <button
@@ -136,7 +136,7 @@ export default function Contact() {
                   onClick={() => handleCopy("+919599424493", "phone")}
                   aria-label="Copy phone number"
                   title={copied === "phone" ? "Copied!" : "Copy phone number"}
-                  className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
+                  className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
                 >
                   <i className={`fa-solid transition-transform duration-200 ${copied === "phone" ? "fa-check text-green-400 scale-110" : "fa-copy"}`}></i>
                 </button>

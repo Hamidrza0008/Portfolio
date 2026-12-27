@@ -98,29 +98,29 @@ export default function AboutMe() {
 
   return (
     <section
-      className="bg-black text-white w-full scroll-mt-20 py-16 flex flex-col justify-center overflow-hidden"
+      className="bg-black text-white w-full scroll-mt-20 py-12 sm:py-16 flex flex-col justify-center overflow-hidden"
       id="about"
     >
-      <div className="max-w-screen-xl mx-auto px-6 md:px-14 w-full">
-        <div className="text-center mb-12 md:mb-14">
-          <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 md:px-14 w-full">
+        <div className="text-center mb-10 sm:mb-12 md:mb-14">
+          <h2 className="heading-shine text-3xl sm:text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
             About Me
           </h2>
           <div className="h-1 w-16 bg-orange-500 mx-auto mt-2 rounded-full"></div>
         </div>
 
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14 w-full">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 lg:gap-14 w-full">
           {/* Left Column — Developer Bento Quick-Facts */}
           <div
             ref={leftRef}
-            className="w-full lg:w-[440px] shrink-0 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-7 space-y-5 shadow-[0_0_30px_rgba(249,115,22,0.08)]"
+            className="w-full lg:w-[440px] shrink-0 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-3xl p-4 sm:p-7 space-y-4 sm:space-y-5 shadow-[0_0_30px_rgba(249,115,22,0.08)]"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3.5 sm:pb-4">
               <div>
-                <p className="text-xs uppercase tracking-widest text-orange-400 font-semibold">
+                <p className="text-[11px] sm:text-xs uppercase tracking-widest text-orange-400 font-semibold">
                   Snapshot
                 </p>
-                <h3 className="text-lg font-bold text-white mt-0.5">
+                <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
                   Developer Profile
                 </h3>
               </div>
@@ -130,19 +130,19 @@ export default function AboutMe() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {quickFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="bento-fact p-3.5 rounded-2xl bg-black/50 border border-white/10 hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-200"
+                  className="bento-fact p-3 sm:p-3.5 rounded-2xl bg-black/50 border border-white/10 hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <div className="flex items-center gap-2 text-orange-400 text-xs font-medium">
+                  <div className="flex items-center gap-1.5 sm:gap-2 text-orange-400 text-[10px] sm:text-xs font-medium">
                     <i className={`fa-solid ${fact.icon}`} aria-hidden="true" />
-                    <span className="uppercase tracking-wider text-neutral-400">
+                    <span className="uppercase tracking-wider text-neutral-400 truncate">
                       {fact.label}
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-white mt-1.5">
+                  <p className="text-xs sm:text-sm font-semibold text-white mt-1 sm:mt-1.5 leading-snug">
                     {fact.value}
                   </p>
                 </div>
@@ -171,10 +171,10 @@ export default function AboutMe() {
               Experienced in delivering <strong>5 full-stack projects</strong> and collaborating with cross-functional teams of <strong>5–10 developers</strong>, I handle everything from responsive UI design and RESTful APIs to database modeling, testing, and production deployments on <strong>Vercel</strong> and <strong>Render</strong>.
             </p>
 
-            <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-row justify-center lg:justify-start items-center gap-3 pt-2">
               <button
                 type="button"
-                className="w-full sm:w-36 h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90 cursor-pointer"
+                className="w-full sm:w-36 h-11 sm:h-12 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:opacity-90 cursor-pointer text-sm sm:text-base"
                 onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
               >
                 Hire Me
@@ -184,7 +184,7 @@ export default function AboutMe() {
                 href={`${import.meta.env.BASE_URL}Hamid_Rza_Resume.pdf`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-40 h-12 flex items-center justify-center font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer"
+                className="w-full sm:w-40 h-11 sm:h-12 flex items-center justify-center font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-colors duration-300 cursor-pointer text-sm sm:text-base"
               >
                 Download CV
               </a>

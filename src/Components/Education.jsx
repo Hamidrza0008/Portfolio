@@ -125,13 +125,13 @@ export default function Education() {
     <div
       id="education"
       ref={containerRef}
-      className="bg-black text-white w-full scroll-mt-20 px-6 md:px-14 py-16 overflow-hidden"
+      className="bg-black text-white w-full scroll-mt-20 px-4 sm:px-6 md:px-14 py-12 sm:py-16 overflow-hidden"
     >
-      <div className="text-center mb-12">
-        <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+      <div className="text-center mb-10 sm:mb-12">
+        <h2 className="heading-shine text-3xl sm:text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
           Education
         </h2>
-        <p className="text-white text-center pt-3 max-w-2xl mx-auto text-sm sm:text-base opacity-90">
+        <p className="text-white text-center pt-2 sm:pt-3 max-w-2xl mx-auto text-xs sm:text-base opacity-90">
           My academic journey, year by year.
         </p>
       </div>
@@ -139,43 +139,43 @@ export default function Education() {
       <div className="max-w-3xl mx-auto relative" ref={timelineRef}>
         <div
           ref={trackRef}
-          className="absolute left-[19px] sm:left-6 top-2 w-[2px] bg-white/10"
+          className="absolute left-[15px] sm:left-6 top-2 w-[2px] bg-white/10"
         ></div>
         <div
           ref={lineRef}
-          className="absolute left-[19px] sm:left-6 top-2 w-[2px] bg-gradient-to-b from-orange-500 to-red-600"
+          className="absolute left-[15px] sm:left-6 top-2 w-[2px] bg-gradient-to-b from-orange-500 to-red-600"
         ></div>
 
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {educationData.map((edu, idx) => (
             <div
               key={idx}
               ref={(el) => (nodesRef.current[idx] = el)}
-              className="relative pl-14 sm:pl-16"
+              className="relative pl-11 sm:pl-16"
             >
               <div
-                className={`timeline-node-icon absolute left-0 top-0 w-10 h-10 rounded-full bg-black border-2 flex items-center justify-center ${
+                className={`timeline-node-icon absolute left-0 top-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black border-2 flex items-center justify-center ${
                   edu.current
                     ? "border-orange-500 shadow-[0_0_20px_rgba(249,115,22,0.4)]"
                     : "border-white/20"
                 }`}
               >
                 <i
-                  className={`fa-solid fa-graduation-cap text-sm ${
+                  className={`fa-solid fa-graduation-cap text-xs sm:text-sm ${
                     edu.current ? "text-orange-500" : "text-gray-400"
                   }`}
                 ></i>
               </div>
 
               <div
-                className={`bg-white/5 backdrop-blur-md border rounded-2xl p-6 transition-all duration-300 hover:bg-white/10 ${
+                className={`bg-white/5 backdrop-blur-md border rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:bg-white/10 ${
                   edu.current
                     ? "border-orange-500/30 hover:border-orange-500/50 hover:shadow-[0_0_25px_rgba(249,115,22,0.15)]"
                     : "border-white/10 hover:border-white/20"
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-1">
-                  <h3 className="text-lg sm:text-xl font-bold text-orange-400">{edu.degree}</h3>
+                  <h3 className="text-base sm:text-xl font-bold text-orange-400">{edu.degree}</h3>
                   {edu.current && (
                     <span className="flex items-center gap-2 text-xs font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-3 py-1 rounded-full whitespace-nowrap w-fit">
                       <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>

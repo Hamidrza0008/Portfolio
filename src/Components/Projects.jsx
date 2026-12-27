@@ -135,14 +135,14 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="w-full bg-black text-white scroll-mt-20 py-14 overflow-hidden"
+      className="w-full bg-black text-white scroll-mt-20 py-12 sm:py-16 overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-6 md:px-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-10">
         <div className="text-center mb-6">
-          <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+          <h2 className="heading-shine text-3xl sm:text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
             Projects
           </h2>
-          <p className="text-neutral-300 text-center pt-2 max-w-xl mx-auto text-sm opacity-90">
+          <p className="text-neutral-300 text-center pt-2 max-w-xl mx-auto text-xs sm:text-sm opacity-90">
             Selected full-stack and frontend builds. Click any card for architecture details.
           </p>
         </div>

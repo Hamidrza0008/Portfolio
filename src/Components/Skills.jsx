@@ -116,14 +116,14 @@ export default function Skills() {
     <section
       id="skills"
       ref={containerRef}
-      className="bg-black w-full scroll-mt-20 py-16 overflow-hidden"
+      className="bg-black w-full scroll-mt-20 py-12 sm:py-16 overflow-hidden"
     >
-      <div className="max-w-screen-xl mx-auto px-6 md:px-14">
-        <div className="text-center mb-8">
-          <h2 className="heading-shine text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 md:px-14">
+        <div className="text-center mb-7 sm:mb-8">
+          <h2 className="heading-shine text-3xl sm:text-4xl md:text-5xl bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent font-bold inline-block pb-2">
             Skills &amp; Tech Stack
           </h2>
-          <p className="text-white text-center pt-3 max-w-2xl mx-auto text-sm sm:text-base opacity-90">
+          <p className="text-white text-center pt-2 sm:pt-3 max-w-2xl mx-auto text-xs sm:text-base opacity-90">
             Core technologies I use to build and ship production full-stack applications.
           </p>
         </div>
@@ -131,7 +131,7 @@ export default function Skills() {
         <div
           role="tablist"
           aria-label="Filter skills by category"
-          className="flex flex-wrap items-center justify-center gap-2 mb-10"
+          className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-8 sm:mb-10"
         >
           {CATEGORIES.map((category) => {
             const isSelected = activeCategory === category;

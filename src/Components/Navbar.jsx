@@ -124,14 +124,14 @@ export default function Navbar() {
   return (
     <>
       <nav className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-white/5 shadow-lg">
-        <div className="relative z-10 max-w-screen-xl mx-auto h-fit py-5 flex items-center justify-between px-6 md:px-14">
+        <div className="relative z-10 max-w-screen-xl mx-auto h-fit py-3.5 sm:py-5 flex items-center justify-between px-4 sm:px-6 md:px-14">
           <button
             type="button"
             onClick={() => scrollToSection("home")}
-            className="cursor-pointer inline-flex items-center gap-2.5 nav-item group"
+            className="cursor-pointer inline-flex items-center gap-2 sm:gap-2.5 nav-item group"
           >
-            <BrandLogo className="w-9 h-9 shrink-0 drop-shadow-[0_0_12px_rgba(249,115,22,0.35)] transition-transform duration-300 group-hover:scale-105" />
-            <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent text-2xl sm:text-3xl font-bold">
+            <BrandLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 drop-shadow-[0_0_12px_rgba(249,115,22,0.35)] transition-transform duration-300 group-hover:scale-105" />
+            <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent text-xl sm:text-3xl font-bold">
               Hamid Rza
             </span>
           </button>
@@ -192,31 +192,50 @@ export default function Navbar() {
       <aside
         id="mobile-nav-drawer"
         aria-label="Mobile navigation"
-        className={`fixed top-0 left-0 z-50 w-64 h-screen overflow-y-auto
-          bg-black/95 backdrop-blur-xl border-r border-white/15 shadow-2xl text-white p-6 pt-24 pb-8 space-y-3
+        className={`fixed top-0 left-0 z-50 w-72 max-w-[82vw] h-[100dvh] overflow-y-auto
+          bg-neutral-950/95 backdrop-blur-xl border-r border-white/15 shadow-2xl text-white p-5 pb-8 flex flex-col justify-between
           transform transition-all duration-300 md:hidden
           ${open ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0 pointer-events-none"}
         `}
       >
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item}
-            type="button"
-            onClick={() => scrollToSection(item)}
-            className={`w-full text-left text-lg cursor-pointer transition-all px-3 py-2 rounded-lg
-              ${active === item
-                ? "bg-orange-500/20 text-orange-400 font-semibold border border-orange-500/30"
-                : "hover:bg-white/10"
-              }`}
-          >
-            {item.charAt(0).toUpperCase() + item.slice(1)}
-          </button>
-        ))}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between pb-4 mb-2 border-b border-white/10">
+            <div className="inline-flex items-center gap-2.5">
+              <BrandLogo className="w-8 h-8 shrink-0" />
+              <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent text-xl font-bold">
+                Hamid Rza
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close navigation menu"
+              className="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-neutral-300 cursor-pointer"
+            >
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
+          </div>
+
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => scrollToSection(item)}
+              className={`w-full text-left text-base cursor-pointer transition-all px-3.5 py-2.5 rounded-xl
+                ${active === item
+                  ? "bg-orange-500/15 text-orange-400 font-semibold border border-orange-500/30"
+                  : "text-neutral-200 hover:bg-white/10"
+                }`}
+            >
+              {item.charAt(0).toUpperCase() + item.slice(1)}
+            </button>
+          ))}
+        </div>
 
         <button
           type="button"
           onClick={() => scrollToSection("contact")}
-          className="cursor-pointer bg-gradient-to-r from-orange-500 to-red-600 text-white w-full py-2.5 mt-4 rounded-2xl font-semibold hover:opacity-90 transition"
+          className="cursor-pointer bg-gradient-to-r from-orange-500 to-red-600 text-white w-full py-3 mt-6 rounded-xl font-semibold hover:opacity-90 transition shadow-[0_0_20px_rgba(249,115,22,0.3)]"
         >
           Hire Me
         </button>
