@@ -9,10 +9,12 @@ import Projects from './Components/Projects'
 import Contact from './Components/Contact'
 import CursorFire from './Components/cursorFire'
 import Footer from './Components/Footer'
+import IntroScreen from './Components/IntroScreen'
 
 function App() {
   return (
     <div className='bg-black min-h-screen w-full'>
+      <IntroScreen />
       <CursorFire />
       <Navbar />
 
