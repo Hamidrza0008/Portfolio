@@ -30,13 +30,18 @@ export default function Hero() {
       ease: "power1.inOut",
     });
 
+    const staggerTargets = leftRef.current
+      ? leftRef.current.querySelectorAll(".hero-stagger")
+      : [];
+
     const leftTween = gsap.fromTo(
-      leftRef.current,
-      { opacity: 0.9, y: 18 },
+      staggerTargets,
+      { opacity: 0, y: 18 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.65,
+        duration: 0.55,
+        stagger: 0.08,
         ease: "power3.out",
         clearProps: "transform",
       }
@@ -44,7 +49,7 @@ export default function Hero() {
 
     const rightTween = gsap.fromTo(
       rightRef.current,
-      { opacity: 0.9, scale: 0.96 },
+      { opacity: 0, scale: 0.94 },
       {
         opacity: 1,
         scale: 1,
@@ -54,10 +59,29 @@ export default function Hero() {
       }
     );
 
+    // Subtle mouse parallax on desktop fine-pointer devices
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    let removeParallax = null;
+    if (isFinePointer && rightRef.current) {
+      const moveX = gsap.quickTo(rightRef.current, "x", { duration: 0.5, ease: "power2.out" });
+      const moveY = gsap.quickTo(rightRef.current, "y", { duration: 0.5, ease: "power2.out" });
+
+      const onMouseMove = (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 16;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 16;
+        moveX(nx);
+        moveY(ny);
+      };
+
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+      removeParallax = () => window.removeEventListener("mousemove", onMouseMove);
+    }
+
     return () => {
       floatTween.kill();
       leftTween.kill();
       rightTween.kill();
+      removeParallax?.();
     };
   }, []);
 
@@ -82,12 +106,12 @@ export default function Hero() {
           ref={leftRef}
           className="text-white max-w-xl xl:max-w-2xl space-y-4 lg:space-y-5 flex flex-col items-center lg:items-start justify-center text-center lg:text-left order-2 lg:order-1 z-30 w-full"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-neutral-300 font-medium">
+          <div className="hero-stagger inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-neutral-300 font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
             <span>Open to Full-Stack Opportunities</span>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="hero-stagger space-y-1.5">
             <p className="text-sm sm:text-base tracking-widest text-neutral-400 uppercase font-medium">
               Hi, I am
             </p>
@@ -96,16 +120,16 @@ export default function Hero() {
             </p>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl xl:text-5xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[36px] sm:min-h-[54px] whitespace-nowrap">
+          <h1 className="hero-stagger text-2xl sm:text-4xl xl:text-5xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent min-h-[36px] sm:min-h-[54px] whitespace-nowrap">
             <TypeWriter text="Full-Stack Developer" speed={90} />
           </h1>
 
-          <p className="text-neutral-400 text-sm sm:text-base max-w-lg leading-relaxed">
+          <p className="hero-stagger text-neutral-400 text-sm sm:text-base max-w-lg leading-relaxed">
             Building fast, scalable web applications with Next.js, React, Node.js,
             and modern databases — from clean UI to production APIs.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto pt-1">
+          <div className="hero-stagger flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto pt-1">
             <button
               type="button"
               className="w-full sm:w-40 h-11 sm:h-12 inline-flex items-center justify-center gap-2 font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl transition-all duration-300 hover:shadow-[0_0_24px_rgba(249,115,22,0.45)] hover:opacity-95 cursor-pointer text-sm sm:text-base"
@@ -130,7 +154,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="flex items-center justify-center lg:justify-start gap-3 pt-1">
+          <div className="hero-stagger flex items-center justify-center lg:justify-start gap-3 pt-1">
             <a
               href="https://www.instagram.com/hamid___0008"
               target="_blank"
@@ -160,7 +184,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="flex items-center w-full max-w-[440px] p-3.5 sm:p-4 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-orange-500/40 hover:shadow-[0_0_24px_rgba(249,115,22,0.12)] text-left mt-1">
+          <div className="hero-stagger flex items-center w-full max-w-[440px] p-3.5 sm:p-4 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-orange-500/40 hover:shadow-[0_0_24px_rgba(249,115,22,0.12)] text-left mt-1">
             <div className="flex-1 px-3 sm:px-4">
               <p className="text-lg sm:text-2xl font-black text-orange-500 sm:whitespace-nowrap">
                 6+ Months

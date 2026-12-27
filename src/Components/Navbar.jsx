@@ -9,6 +9,7 @@ export default function Navbar() {
   const isClickingRef = useRef(false);
   const observerRef = useRef(null);
   const clickTimerRef = useRef(null);
+  const progressRef = useRef(null);
 
   const scrollToSection = (id) => {
     isClickingRef.current = true;
@@ -95,6 +96,30 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  // Scroll progress bar at bottom of navbar
+  useEffect(() => {
+    let rafId = null;
+    const updateProgress = () => {
+      rafId = null;
+      if (!progressRef.current) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+      progressRef.current.style.transform = `scaleX(${progress})`;
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <>
       <nav className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-white/5 shadow-lg">
@@ -144,6 +169,11 @@ export default function Navbar() {
             <i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"}`}></i>
           </button>
         </div>
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-orange-500 to-red-600 transition-transform duration-75"
+        />
       </nav>
 
       {/* Kept outside <nav> so backdrop-blur never traps fixed overlays */}
