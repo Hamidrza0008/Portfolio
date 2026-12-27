@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import BrandLogo from "./BrandLogo";
 
 const STORAGE_KEY = "portfolio_intro_seen";
 
@@ -110,9 +111,9 @@ export default function IntroScreen() {
       <div className="relative flex flex-col items-center text-center space-y-4 max-w-md w-full">
         <div
           ref={badgeRef}
-          className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center font-black text-xl tracking-tight shadow-[0_0_30px_rgba(249,115,22,0.45)]"
+          className="drop-shadow-[0_0_32px_rgba(249,115,22,0.45)]"
         >
-          HR
+          <BrandLogo className="w-16 h-16 sm:w-20 sm:h-20" />
         </div>
 
         <h2

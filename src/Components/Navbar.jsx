@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
+import BrandLogo from "./BrandLogo";
 
 const NAV_ITEMS = ["home", "projects", "experience", "skills", "about", "education", "contact"];
 
@@ -127,9 +128,12 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => scrollToSection("home")}
-            className="cursor-pointer bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent text-3xl font-bold nav-item"
+            className="cursor-pointer inline-flex items-center gap-2.5 nav-item group"
           >
-            Hamid Rza
+            <BrandLogo className="w-9 h-9 shrink-0 drop-shadow-[0_0_12px_rgba(249,115,22,0.35)] transition-transform duration-300 group-hover:scale-105" />
+            <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent text-2xl sm:text-3xl font-bold">
+              Hamid Rza
+            </span>
           </button>
 
           <ul className="hidden md:flex items-center space-x-4 lg:space-x-7 text-white font-medium text-sm lg:text-base">

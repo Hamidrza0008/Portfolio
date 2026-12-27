@@ -1,13 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hamid Rza">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Hamid Rza Logo</title>
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f97316"/>
-      <stop offset="100%" stop-color="#dc2626"/>
+    <linearGradient id="hr-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#dc2626" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#09090b"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="3"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-        font-size="26" font-weight="800" letter-spacing="-1" fill="url(#g)">HR</text>
+  <!-- Sculpted iOS squircle tile -->
+  <path fill="url(#hr-brand-grad)" d="
+    M 64 16 H 192 A 48 48 0 0 1 240 64 V 192 A 48 48 0 0 1 192 240 H 64 A 48 48 0 0 1 16 192 V 64 A 48 48 0 0 1 64 16 Z
+  "/>
+  <!-- Subtle inner bevel highlight -->
+  <path fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3" d="
+    M 68 28 H 188 A 40 40 0 0 1 228 68 V 188 A 40 40 0 0 1 188 228 H 68 A 40 40 0 0 1 28 188 V 68 A 40 40 0 0 1 68 28 Z
+  "/>
+  <!-- Engineered HR Monogram -->
+  <path fill="#ffffff" fill-rule="evenodd" d="
+    M 54 78 L 68 64 L 82 64 L 82 116 L 116 116 L 116 64 L 166 64
+    A 38 38 0 0 1 204 102
+    A 38 38 0 0 1 168 140
+    L 208 192 L 176 192 L 140 142 L 140 192 L 116 192 L 116 138 L 82 138 L 82 192 L 54 192 Z
+    M 142 86 L 142 118 L 164 118 A 16 16 0 0 0 164 86 Z
+  "/>
+  <!-- 4-point spark accent -->
+  <path fill="#ffffff" d="
+    M 198 44 L 202 54 L 212 58 L 202 62 L 198 72 L 194 62 L 184 58 L 194 54 Z
+  "/>
 </svg>
