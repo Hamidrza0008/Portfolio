@@ -51,6 +51,32 @@ const projectsData = [
     codeLink: "https://github.com/Hamidrza0008/Collage-OS",
   },
   {
+    category: "Full-Stack",
+    title: "Taskify",
+    desc: "Full-stack task management web app built with Next.js, Tailwind CSS, and MySQL. Features secure JWT authentication, user-specific task handling, date-wise task management, status filters (all, done, undone), and daily productivity score tracking.",
+    highlights: [
+      "JWT-authenticated user-specific task CRUD and date-wise organization",
+      "Status filtering (All, Done, Undone) with daily productivity score tracking",
+      "Built with Next.js, Tailwind CSS, and MySQL REST APIs",
+    ],
+    tags: ["Next.js", "MySQL", "JWT", "Tailwind CSS"],
+    liveLink: "https://taskro.vercel.app/",
+    codeLink: "https://github.com/Hamidrza0008/Taskify",
+  },
+  {
+    category: "Frontend",
+    title: "Undiscovered Studio",
+    desc: "Modern web design and development agency website built with Next.js, React, Tailwind CSS, and Framer Motion — crafted for fast performance, responsive layouts, and SEO-friendly digital experiences on a custom domain.",
+    highlights: [
+      "Production agency site live on custom domain (undiscoveredstudio.in)",
+      "Smooth interactive sections powered by Next.js, Tailwind CSS, and Framer Motion",
+      "SEO-optimized architecture and responsive multi-device layouts",
+    ],
+    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
+    liveLink: "https://www.undiscoveredstudio.in/",
+    codeLink: "https://github.com/Hamidrza0008/Undiscovered-Studio",
+  },
+  {
     img: ecommerce,
     category: "Frontend",
     title: "E-Commerce",
@@ -196,12 +222,27 @@ export default function Projects() {
                     Featured
                   </span>
                 )}
-                <img
-                  src={proj.img}
-                  alt={proj.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                />
+                {proj.img ? (
+                  <img
+                    src={proj.img}
+                    alt={proj.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-gradient-to-br from-zinc-900 via-black to-zinc-950 flex flex-col items-center justify-center p-6 relative">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_70%_30%,rgba(249,115,22,0.45),transparent_55%)]"
+                    />
+                    <span className="relative text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
+                      {proj.title}
+                    </span>
+                    <span className="relative mt-1.5 text-[11px] font-mono text-neutral-400">
+                      {proj.liveLink.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                    </span>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
               </button>
 
@@ -286,11 +327,22 @@ export default function Projects() {
         {selectedProject && (
           <div>
             <div className="relative aspect-video w-full border-b border-white/10 overflow-hidden">
-              <img
-                src={selectedProject.img}
-                alt={selectedProject.title}
-                className="w-full h-full object-cover object-top"
-              />
+              {selectedProject.img ? (
+                <img
+                  src={selectedProject.img}
+                  alt={selectedProject.title}
+                  className="w-full h-full object-cover object-top"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-black to-zinc-950 flex flex-col items-center justify-center p-6">
+                  <span className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
+                    {selectedProject.title}
+                  </span>
+                  <span className="mt-2 text-xs font-mono text-neutral-400">
+                    {selectedProject.liveLink.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                  </span>
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
