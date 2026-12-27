@@ -43,3 +43,23 @@ h1, h2, h3, h4 {
     overflow-x: hidden !important;
   }
 }
+
+/* Smooth modal entrance for native <dialog> */
+dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.25s ease-out, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    transition: none;
+  }
+}

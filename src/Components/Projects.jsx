@@ -93,18 +93,20 @@ export default function Projects() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            gsap.to(entry.target, {
-              opacity: 1,
-              y: 0,
-              duration: 0.65,
-              ease: "power3.out",
-              clearProps: "transform",
-            });
-            observer.unobserve(entry.target);
-          }
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => entry.target);
+        if (visible.length === 0) return;
+
+        gsap.to(visible, {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
         });
+        visible.forEach((el) => observer.unobserve(el));
       },
       { threshold: 0, rootMargin: "0px 0px -8% 0px" }
     );

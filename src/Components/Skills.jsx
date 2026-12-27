@@ -173,12 +173,12 @@ export default function Skills() {
                         alt={skill.label}
                         width={16}
                         height={16}
-                        className="h-4 w-4 object-contain opacity-80 group-hover:opacity-100 transition-all duration-300 invert"
+                        className="h-4 w-4 object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 invert"
                       />
                     ) : (
                       <i
                         aria-hidden="true"
-                        className={`fa-${skill.solid ? "solid" : "brands"} ${skill.icon} text-sm text-orange-500/80 group-hover:text-orange-500 transition-all duration-300`}
+                        className={`fa-${skill.solid ? "solid" : "brands"} ${skill.icon} text-sm text-orange-500/80 group-hover:text-orange-500 group-hover:scale-110 group-hover:-rotate-6 transition-all duration-300`}
                       ></i>
                     )}
                     <span className="text-xs sm:text-sm font-medium text-gray-300 group-hover:text-orange-400 transition-colors duration-300 whitespace-nowrap">
