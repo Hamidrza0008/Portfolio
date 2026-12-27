@@ -89,10 +89,29 @@ export default function Experience() {
       },
     });
 
+    const icons = timeline ? timeline.querySelectorAll(".timeline-node-icon") : [];
+    const iconTween = gsap.fromTo(
+      icons,
+      { scale: 0.6, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.45,
+        stagger: 0.15,
+        ease: "back.out(1.7)",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+
     return () => {
       resizeObserver.disconnect();
       cardTween.scrollTrigger?.kill();
       lineTween.scrollTrigger?.kill();
+      iconTween.scrollTrigger?.kill();
     };
   }, []);
 
@@ -127,7 +146,7 @@ export default function Experience() {
             ref={(el) => (cardsRef.current[idx] = el)}
             className="relative pl-14 sm:pl-16 pb-4"
           >
-            <div className="absolute left-0 top-0 w-10 h-10 rounded-full bg-black border-2 border-orange-500 flex items-center justify-center shadow-[0_0_20px_rgba(249,115,22,0.4)]">
+            <div className="timeline-node-icon absolute left-0 top-0 w-10 h-10 rounded-full bg-black border-2 border-orange-500 flex items-center justify-center shadow-[0_0_20px_rgba(249,115,22,0.4)]">
               <i className="fa-solid fa-briefcase text-orange-500 text-sm"></i>
             </div>
 

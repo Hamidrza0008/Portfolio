@@ -47,23 +47,36 @@ export default function AboutMe() {
       return;
     }
 
+    const bentoTiles = leftRef.current
+      ? leftRef.current.querySelectorAll(".bento-fact")
+      : [];
+
     const leftAnim = gsap.fromTo(
       leftRef.current,
       { opacity: 0, x: -40 },
-      { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", paused: true, clearProps: "transform" }
+      { opacity: 1, x: 0, duration: 0.7, ease: "power3.out", paused: true, clearProps: "transform" }
+    );
+
+    const bentoAnim = gsap.fromTo(
+      bentoTiles,
+      { opacity: 0, scale: 0.92, y: 12 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.45, stagger: 0.06, ease: "back.out(1.4)", paused: true, delay: 0.15, clearProps: "transform" }
     );
 
     const rightAnim = gsap.fromTo(
       rightRef.current,
       { opacity: 0, x: 40 },
-      { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", paused: true, clearProps: "transform" }
+      { opacity: 1, x: 0, duration: 0.75, ease: "power3.out", paused: true, clearProps: "transform" }
     );
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            if (entry.target === leftRef.current) leftAnim.play();
+            if (entry.target === leftRef.current) {
+              leftAnim.play();
+              bentoAnim.play();
+            }
             if (entry.target === rightRef.current) rightAnim.play();
             obs.unobserve(entry.target);
           }
@@ -78,6 +91,7 @@ export default function AboutMe() {
     return () => {
       observer.disconnect();
       leftAnim.kill();
+      bentoAnim.kill();
       rightAnim.kill();
     };
   }, []);
@@ -120,7 +134,7 @@ export default function AboutMe() {
               {quickFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="p-3.5 rounded-2xl bg-black/50 border border-white/10 hover:border-orange-500/40 transition-colors"
+                  className="bento-fact p-3.5 rounded-2xl bg-black/50 border border-white/10 hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <div className="flex items-center gap-2 text-orange-400 text-xs font-medium">
                     <i className={`fa-solid ${fact.icon}`} aria-hidden="true" />

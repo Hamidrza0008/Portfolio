@@ -119,7 +119,7 @@ export default function Contact() {
                   title={copied === "email" ? "Copied!" : "Copy email"}
                   className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
                 >
-                  <i className={`fa-solid ${copied === "email" ? "fa-check text-green-400" : "fa-copy"}`}></i>
+                  <i className={`fa-solid transition-transform duration-200 ${copied === "email" ? "fa-check text-green-400 scale-110" : "fa-copy"}`}></i>
                 </button>
               </div>
 
@@ -138,7 +138,7 @@ export default function Contact() {
                   title={copied === "phone" ? "Copied!" : "Copy phone number"}
                   className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-orange-400 transition cursor-pointer"
                 >
-                  <i className={`fa-solid ${copied === "phone" ? "fa-check text-green-400" : "fa-copy"}`}></i>
+                  <i className={`fa-solid transition-transform duration-200 ${copied === "phone" ? "fa-check text-green-400 scale-110" : "fa-copy"}`}></i>
                 </button>
               </div>
             </div>

@@ -95,10 +95,29 @@ export default function Education() {
       },
     });
 
+    const icons = timeline ? timeline.querySelectorAll(".timeline-node-icon") : [];
+    const iconTween = gsap.fromTo(
+      icons,
+      { scale: 0.6, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.45,
+        stagger: 0.15,
+        ease: "back.out(1.7)",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+
     return () => {
       resizeObserver.disconnect();
       nodeTween.scrollTrigger?.kill();
       lineTween.scrollTrigger?.kill();
+      iconTween.scrollTrigger?.kill();
     };
   }, []);
 
@@ -135,7 +154,7 @@ export default function Education() {
               className="relative pl-14 sm:pl-16"
             >
               <div
-                className={`absolute left-0 top-0 w-10 h-10 rounded-full bg-black border-2 flex items-center justify-center ${
+                className={`timeline-node-icon absolute left-0 top-0 w-10 h-10 rounded-full bg-black border-2 flex items-center justify-center ${
                   edu.current
                     ? "border-orange-500 shadow-[0_0_20px_rgba(249,115,22,0.4)]"
                     : "border-white/20"
